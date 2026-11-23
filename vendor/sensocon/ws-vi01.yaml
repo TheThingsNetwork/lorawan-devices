@@ -1,18 +1,33 @@
 name: WS-VI01 Wireless Analog Voltage Sensor
-description: Analog voltage input sensor, 0–10 VDC, ±0.5% accuracy
+description: 0–10 VDC analog voltage input, ±0.5%. LoRaWAN Class A (MAC 1.0.3), 19 dBm transmit power, −130 dBm receive sensitivity, AES-128, range up to 10 miles (16 km) line-of-sight, external 1.95 in. antenna (7.7 in. on request). Powered by 2x CR123A lithium batteries, 1–5 years battery life depending on the reporting interval. Cable gland for 3.0–4.3 mm (0.118–0.169 in.) cable.
 sensors:
   - battery
   - voltage
+dimensions:
+  width: 70
+  length: 50
+  height: 138.5
 weight: 90
 battery:
+  replaceable: true
   type: 2x CR123A
+operatingConditions:
+  temperature:
+    min: -40
+    max: 65
 ipCode: IP65
+productURL: https://sensocon.com/series-ws-wireless-voltage-sensor.html
+dataSheetURL: https://sensocon.com/media/hexaattachment/products/attachments/Sensocon_LoRaWAN_Wireless_Analog_Voltage_Sensor_WS-VI_Datasheet.pdf
 photos:
-  main: ws.png
+  main: ws-ai-vi.png
 firmwareVersions:
   - version: '1.1'
     numeric: 1
     profiles:
+      EU863-870:
+        id: sensocon-profile-eu868
+        lorawanCertified: false
+        codec: sensocon-codec
       US902-928:
         id: sensocon-profile
         lorawanCertified: false
