@@ -27,7 +27,7 @@ uplinkDecoder:
           tag_battery_voltage: 3.2
           tag_id: '1F345678'
 
-    - description: Heartbeat
+    - description: Heartbeat Free
       input:
         fPort: 2
         bytes: [0x00, 0xD3, 0xD8, 0x00, 0x59, 0x0B]
@@ -35,6 +35,19 @@ uplinkDecoder:
         data:
           type: heartbeat
           occupied: false
+          battery_voltage: 3.344
+          temperature: -10
+          battery_health: normal
+          hw_health_status: 0
+
+    - description: Heartbeat Occupied
+      input:
+        fPort: 2
+        bytes: [0x01, 0xD3, 0xD8, 0x00, 0x59, 0x0B]
+      output:
+        data:
+          type: heartbeat
+          occupied: true
           battery_voltage: 3.344
           temperature: -10
           battery_health: normal

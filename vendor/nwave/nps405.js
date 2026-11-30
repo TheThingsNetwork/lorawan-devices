@@ -45,7 +45,7 @@ function decodeUplink(input) {
 
       data.type = "heartbeat";
       data.occupied = (bytes[0] & 0x1) === 0x1;
-      data.hw_health_status = bytes[0] & 0x7F;
+      data.hw_health_status = (bytes[0] >> 1) & 0x7F;
 
       var temp_byte = (bytes[2] > 127) ? bytes[2] - 256 : bytes[2]
       data.temperature = temp_byte / 2 + 10;
