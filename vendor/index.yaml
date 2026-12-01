@@ -2210,6 +2210,12 @@ vendors:
     name: Safora Technologies
     website: https://www.safora-tech.com
 
+  - id: sensocon
+    name: Sensocon
+    vendorID: 1202
+    website: https://sensocon.com
+    logo: logo.png
+
   - id: option
     name: Option NV
     website: https://www.option.com
@@ -2228,3 +2234,12 @@ vendors:
     social:
       linkedin: https://de.linkedin.com/company/tagback
       instagram: evrlast_de
+
+  - id: itouch
+    name: iTouch Smart Tech
+    description: iTouch Smart Tech builds LoRaWAN metering for buildings, including the MeterMon (MM8) and the DarkMeterMon (DMM).
+    website: https://itouchsmarttech.com
+    email: info@itouchsmarttech.com
+    logo: logo.png
+    social:
+      linkedin: https://www.linkedin.com/company/itouch-smart-tech/
