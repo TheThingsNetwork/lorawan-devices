@@ -39,14 +39,12 @@ sensors:
 dimensions:
   width: 27
   length: 122.5
-  
 
 weight: 140
 
 battery:
   replaceable: true
   type: AA
-
 
 operatingConditions:
   temperature:
