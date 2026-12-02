@@ -2084,7 +2084,7 @@ vendors:
 
   - id: atomsenses
     name: Atomsenses
-    description: Atomsenses is a specialist IoT solution provider focusing on Lorawan sensors for indoor air quality monitoring, our vision is to transform how we manage and maintain healthy indoor environments.
+    description: Atomsenses builds LoRaWAN sensors for indoor air quality, workplace safety, and environmental monitoring.
     logo: atomsenses.png
     website: https://www.atomsenses.com/
     social:
@@ -2209,3 +2209,28 @@ vendors:
   - id: safora
     name: Safora Technologies
     website: https://www.safora-tech.com
+
+  - id: sensocon
+    name: Sensocon
+    vendorID: 1202
+    website: https://sensocon.com
+    logo: logo.png
+
+  - id: option
+    name: Option NV
+    website: https://www.option.com
+
+  - id: iotci
+    name: IoT CI
+    description: IoT CI designs, builds and runs LoRaWAN networks, sensors and data platforms from Jersey in the Channel Islands, and makes its own wireless LoRaWAN radon monitor.
+    website: https://iotci.co.uk
+    logo: iotci-logo.png
+
+  - id: itouch
+    name: iTouch Smart Tech
+    description: iTouch Smart Tech builds LoRaWAN metering for buildings, including the MeterMon (MM8) and the DarkMeterMon (DMM).
+    website: https://itouchsmarttech.com
+    email: info@itouchsmarttech.com
+    logo: logo.png
+    social:
+      linkedin: https://www.linkedin.com/company/itouch-smart-tech/

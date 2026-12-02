@@ -48,15 +48,14 @@ firmwareVersions:
 # solar radiation, sound, strain, surface temperature, temperature, tilt, time, tvoc, uv, vapor pressure, velocity,
 # vibration, voltage, water potential, water, weight, wifi ssid, wind direction, wind speed.
 sensors:
-  - iaq
-  - temperature
-  - humidity
-  - co2
-  - tvoc
-  - particulate matter
-  - h2s
   - co
+  - co2
+  - h2s
+  - humidity
+  - iaq
   - no2
+  - particulate matter
+  - temperature
   - tvoc
 
 # Dimensions in mm (optional)
@@ -103,8 +102,8 @@ keyProgramming:
 keySecurity: none
 
 # Product and data sheet URLs (optional)
-productURL: https://www.senso8.com/senso8-indoor-air-quality-sensors
-dataSheetURL: https://www.senso8.com/_files/ugd/8cebc6_6f32d5db2af845149af9750b6d100de3.pdf
+productURL: https://senso8.com/product/lrs10701-ah00/
+dataSheetURL: https://s3.ap-northeast-1.amazonaws.com/www.senso8.com/senso8_datasheet/IAQ/DS_LRS10701.pdf
 
 # Photos
 photos:

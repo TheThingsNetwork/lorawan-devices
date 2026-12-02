@@ -6,7 +6,7 @@ const addFormats = require('ajv-formats');
 const yargs = require('yargs');
 const fs = require('fs');
 const yaml = require('js-yaml');
-const sizeOf = require('image-size');
+const { imageSizeFromFile } = require('image-size/fromFile');
 const { spawn } = require('child_process');
 const isEqual = require('lodash.isequal');
 const readChunk = require('read-chunk');
@@ -53,19 +53,36 @@ function requireFile(path) {
 
 async function requireDimensions(path) {
   await requireFile(path);
-  return await new Promise((resolve, reject) => {
-    sizeOf(path, (err, dimensions) => {
-      if (err) {
-        reject(new Error(`load image ${path}: ${err}`));
-      } else if (dimensions.width > 2000 || dimensions.height > 2000) {
-        reject(
-          new Error(`image ${path} too large: maximum is 2000x2000 but loaded ${dimensions.width}x${dimensions.height}`)
-        );
-      } else {
-        resolve();
-      }
-    });
-  });
+  let dimensions;
+  try {
+    dimensions = await imageSizeFromFile(path);
+  } catch (err) {
+    throw new Error(`load image ${path}: ${err}`);
+  }
+  if (dimensions.width > 2000 || dimensions.height > 2000) {
+    throw new Error(
+      `image ${path} too large: maximum is 2000x2000 but loaded ${dimensions.width}x${dimensions.height}`
+    );
+  }
+}
+
+// requireExactFile checks that the file exists with exactly this name. The check is per path segment
+// because case-insensitive file systems (macOS, Windows) would otherwise accept a case mismatch that
+// fails on the case-sensitive storage The Things Stack fetches codecs from.
+function requireExactFile(path) {
+  const segments = path.split('/');
+  for (let i = 1; i < segments.length; i++) {
+    const dir = segments.slice(0, i).join('/') || '.';
+    let entries;
+    try {
+      entries = fs.readdirSync(dir);
+    } catch (err) {
+      throw new Error(`read directory ${dir}: ${err.code}`);
+    }
+    if (!entries.includes(segments[i])) {
+      throw new Error(`${path} not found (file names are case-sensitive)`);
+    }
+  }
 }
 
 async function validatePayloadCodecs(vendorId, payloadEncoding) {
@@ -79,6 +96,7 @@ async function validatePayloadCodecs(vendorId, payloadEncoding) {
     if (d.def) {
       const { routine } = d;
       const fileName = `${vendorId}/${d.def.fileName}`;
+      requireExactFile(fileName);
       if (d.def.examples) {
         d.def.examples.forEach((e) => {
           const { input, output, description, normalizedOutput } = e;
