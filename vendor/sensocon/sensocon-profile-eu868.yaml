@@ -1,0 +1,9 @@
+# LoRaWAN profile for Sensocon DataSling Series WS and WM wireless sensors (EU868, Class A, MAC 1.0.3)
+# OTAA device: RX1 delay, RX2 data rate and frequency use the RP001-1.0.3-RevA EU863-870 defaults
+supportsClassB: false
+supportsClassC: false
+macVersion: 1.0.3
+regionalParametersVersion: RP001-1.0.3-RevA
+supportsJoin: true
+maxEIRP: 16
+supports32bitFCnt: true

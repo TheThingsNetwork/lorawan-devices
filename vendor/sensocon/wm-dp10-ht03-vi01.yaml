@@ -1,21 +1,36 @@
 name: WM-DP10-HT03-VI01 Wireless Multi-Variable Sensor
-description: Multi-variable sensor with differential pressure 0–20"wc, relative humidity and temperature (remote probe, 1 m cable) and 0–10 VDC voltage input
+description: 'Multi-variable sensor with differential pressure 0–20 in. WC (max. 4.5 PSI, ±1% FS, barbed fittings for 3/16 to 1/4 in. tubing, air and non-corrosive gases); relative humidity and temperature, remote probe on 1 m cable: RH 10–90% (±2.5%) and 90–100% (±3.5%), temperature −20 to 60 °C / −4 to 140 °F (±0.22 °C / ±0.4 °F); 0–10 VDC analog voltage input, ±0.5%. LoRaWAN Class A (MAC 1.0.3), 19 dBm transmit power, −130 dBm receive sensitivity, AES-128, range up to 10 miles (16 km) line-of-sight, external 1.95 in. antenna (7.7 in. on request). Powered by 2x CR123A lithium batteries, 1–5 years battery life depending on the reporting interval, 10 minute minimum reporting interval.'
 sensors:
   - battery
   - humidity
   - pressure
   - temperature
   - voltage
+dimensions:
+  width: 70
+  length: 50
+  height: 138.5
 weight: 90
 battery:
+  replaceable: true
   type: 2x CR123A
+operatingConditions:
+  temperature:
+    min: -20
+    max: 65
 ipCode: IP65
+productURL: https://sensocon.com/series-wm-wireless-multi-variable-sensor.html
+dataSheetURL: https://sensocon.com/media/hexaattachment/products/attachments/Sensocon_LoRaWAN_Wireless_Multivariable_Sensor_WM_Datasheet.pdf
 photos:
   main: wm.png
 firmwareVersions:
   - version: '1.1'
     numeric: 1
     profiles:
+      EU863-870:
+        id: sensocon-profile-eu868
+        lorawanCertified: false
+        codec: sensocon-codec
       US902-928:
         id: sensocon-profile
         lorawanCertified: false

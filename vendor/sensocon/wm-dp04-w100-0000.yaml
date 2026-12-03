@@ -1,18 +1,33 @@
 name: WM-DP04-W100-0000 Wireless Multi-Variable Sensor
-description: Multi-variable sensor with differential pressure 0–5"wc and wet/wet differential pressure 0–100 PSI
+description: Multi-variable sensor with differential pressure 0–5 in. WC (max. 1.5 PSI, ±1% FS, barbed fittings for 3/16 to 1/4 in. tubing, air and non-corrosive gases); wet/wet differential pressure 0–100 PSI (max. 150 PSI, ±0.5% FS, 1/4 in. NPT male). LoRaWAN Class A (MAC 1.0.3), 19 dBm transmit power, −130 dBm receive sensitivity, AES-128, range up to 10 miles (16 km) line-of-sight, external 1.95 in. antenna (7.7 in. on request). Powered by 2x CR123A lithium batteries, 1–5 years battery life depending on the reporting interval, 10 minute minimum reporting interval.
 sensors:
   - battery
   - pressure
+dimensions:
+  width: 70
+  length: 50
+  height: 138.5
 weight: 90
 battery:
+  replaceable: true
   type: 2x CR123A
+operatingConditions:
+  temperature:
+    min: -20
+    max: 65
 ipCode: IP65
+productURL: https://sensocon.com/series-wm-wireless-multi-variable-sensor.html
+dataSheetURL: https://sensocon.com/media/hexaattachment/products/attachments/Sensocon_LoRaWAN_Wireless_Multivariable_Sensor_WM_Datasheet.pdf
 photos:
   main: wm.png
 firmwareVersions:
   - version: '1.1'
     numeric: 1
     profiles:
+      EU863-870:
+        id: sensocon-profile-eu868
+        lorawanCertified: false
+        codec: sensocon-codec
       US902-928:
         id: sensocon-profile
         lorawanCertified: false
