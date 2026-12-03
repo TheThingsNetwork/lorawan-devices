@@ -19,7 +19,7 @@ firmwareVersions:
     features:
       - transmission interval
     profiles:
-       EU863-870:
+      EU863-870:
         id: as2-ld1-profile-eu868
         lorawanCertified: false
         codec: evrlast-device-codec

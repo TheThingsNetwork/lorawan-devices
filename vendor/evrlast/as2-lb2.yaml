@@ -19,7 +19,7 @@ firmwareVersions:
     features:
       - transmission interval
     profiles:
-       EU863-870:
+      EU863-870:
         id: as2-lb2-profile-eu868
         lorawanCertified: false
         codec: evrlast-device-codec
@@ -48,7 +48,7 @@ operatingConditions:
   temperature:
     min: -20
     max: 65
-#  # Relative humidity (fraction of 1)
+  #  # Relative humidity (fraction of 1)
   relativeHumidity:
     min: 0
     max: 0.95
