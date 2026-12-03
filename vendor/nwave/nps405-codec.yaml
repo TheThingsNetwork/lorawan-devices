@@ -16,7 +16,7 @@ uplinkDecoder:
     - description: User Registration
       input:
         fPort: 10
-        bytes: [0xD1, 0x1F, 0x34, 0x56, 0x78]
+        bytes: [0xD1, 0x20, 0x1F, 0x34, 0x56, 0x78]
       output:
         data:
           type: user_registration
@@ -24,9 +24,10 @@ uplinkDecoder:
           previous_state_duration: 160
           previous_state_duration_error: 4
           previous_state_duration_overflow: false
+          tag_battery_voltage: 3.2
           tag_id: '1F345678'
 
-    - description: Heartbeat
+    - description: Heartbeat Free
       input:
         fPort: 2
         bytes: [0x00, 0xD3, 0xD8, 0x00, 0x59, 0x0B]
@@ -34,6 +35,19 @@ uplinkDecoder:
         data:
           type: heartbeat
           occupied: false
+          battery_voltage: 3.344
+          temperature: -10
+          battery_health: normal
+          hw_health_status: 0
+
+    - description: Heartbeat Occupied
+      input:
+        fPort: 2
+        bytes: [0x01, 0xD3, 0xD8, 0x00, 0x59, 0x0B]
+      output:
+        data:
+          type: heartbeat
+          occupied: true
           battery_voltage: 3.344
           temperature: -10
           battery_health: normal
