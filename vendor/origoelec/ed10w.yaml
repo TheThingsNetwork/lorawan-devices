@@ -125,7 +125,7 @@ ipCode: IP65
 #   - fuota lorawan
 
 # Product and data sheet URLs (optional)
-productURL: http://www.origoelec.com/End-Devices/EW10W-LoRaWAN-GPS-Watch-for-lone-worker.html
+productURL: http://www.origoelec.com/End-Devices/ED10W-LoRaWAN-GPS-Watch-for-lone-worker.html
 dataSheetURL: http://www.origoelec.com/End-Devices/ED10W-datasheet.pdf
 
 # Commercial information
