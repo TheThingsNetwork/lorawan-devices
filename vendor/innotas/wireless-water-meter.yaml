@@ -59,7 +59,7 @@ keyProvisioning:
   - join server
 
 # Product and data sheet URLs (optional)
-productURL: https://www.innotas-elektronik.de/en-gb/newpage2
+productURL: https://www.innotas.de/en-gb/lora-wz
 dataSheetURL: https://irp-cdn.multiscreensite.com/0a3fa4dd/files/uploaded/Produktblatt%20LoRa_Funkwasserzaehleraufsatz_V1.3_ENG.pdf
 
 # Photos
