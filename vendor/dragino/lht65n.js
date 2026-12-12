@@ -70,7 +70,7 @@ function Decoder(bytes, port) {
   var poll_message_status = (bytes[6] >> 7) & 0x01;
   var Connect = (bytes[6] & 0x80) >> 7;
   var decode = {};
-  if (((port == 3) & (bytes[2] == 0x01)) | (bytes[2] == 0x02)) {
+  if (port == 3 && (bytes[2] == 0x01 || bytes[2] == 0x02)) {
     var array1 = [];
     var bytes1 = '0x';
     var str1 = Str1(bytes);
