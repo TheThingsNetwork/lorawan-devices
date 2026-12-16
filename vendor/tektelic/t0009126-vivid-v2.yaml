@@ -1,0 +1,84 @@
+name: VIVID v2 Occupancy and Environment Sensor
+description: The TEKTELIC VIVID v2 is a compact, IP65-rated LoRaWAN® occupancy and environment sensor for commercial and residential indoor spaces. A PIR sensor detects presence and motion, and it also reports ambient temperature, relative humidity, ambient light, acceleration and a magnetic switch state. It runs on a single CR2477 coin cell and operates as a LoRaWAN Class A device.
+
+# Firmware versions (at least one is mandatory)
+firmwareVersions:
+  - # Firmware version
+    version: '4.1.4'
+
+    # LoRaWAN Device Profiles per region
+    # Supported regions are EU863-870, US902-928, AU915-928, AS923, CN779-787, EU433, CN470-510, KR920-923, IN865-867, RU864-870
+    profiles:
+      EU863-870:
+        id: comfort-vivid-868-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      US902-928:
+        id: comfort-vivid-915-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      AU915-928:
+        id: comfort-vivid-915-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      AS923:
+        id: comfort-vivid-923-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      IN865-867:
+        id: comfort-vivid-865-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      KR920-923:
+        id: comfort-vivid-920-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+
+# Sensors that this device features (optional)
+sensors:
+  - pir
+  - motion
+  - occupancy
+  - temperature
+  - humidity
+  - light
+  - accelerometer
+  - hall effect
+  - battery
+
+# Dimensions in mm (optional)
+# Use width, height, length and/or diameter
+dimensions:
+  width: 43
+  length: 43
+  height: 22
+
+# Weight in grams (optional)
+weight: 37.7
+
+# Battery
+battery:
+  replaceable: true
+  type: CR2477
+
+# Operating conditions (optional)
+operatingConditions:
+  # Temperature (Celsius)
+  temperature:
+    min: 0
+    max: 60
+  # Relative humidity (fraction of 1)
+  relativeHumidity:
+    min: 0.05
+    max: 0.95
+
+# IP rating (optional)
+ipCode: IP65
+
+# Product and data sheet URLs (optional)
+productURL: https://tektelic.com/products/sensors/vivid-v2-pir-smart-room-sensor/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTELIC-VIVID-v2-Spec-Sheet_Apr-26.pdf
+
+# Photos
+photos:
+  main: vivid-v2.png

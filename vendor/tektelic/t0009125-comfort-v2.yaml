@@ -1,0 +1,87 @@
+name: COMFORT v2 Smart Room Sensor
+description: The TEKTELIC COMFORT v2 is a compact, IP65-rated LoRaWAN® smart room sensor for commercial and residential indoor spaces. It reports ambient temperature, relative humidity, ambient light, acceleration and a magnetic switch state, and detects leaks through its enclosure screws. Two external connectors support leak detection ropes, dry contact or pulse inputs and valve control. It runs on a single CR2477 coin cell and operates as a LoRaWAN Class A device.
+
+# Firmware versions (at least one is mandatory)
+firmwareVersions:
+  - # Firmware version
+    version: '4.1.4'
+
+    # LoRaWAN Device Profiles per region
+    # Supported regions are EU863-870, US902-928, AU915-928, AS923, CN779-787, EU433, CN470-510, KR920-923, IN865-867, RU864-870
+    profiles:
+      EU863-870:
+        id: comfort-vivid-868-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      US902-928:
+        id: comfort-vivid-915-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      AU915-928:
+        id: comfort-vivid-915-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      AS923:
+        id: comfort-vivid-923-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      IN865-867:
+        id: comfort-vivid-865-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+      KR920-923:
+        id: comfort-vivid-920-profile
+        lorawanCertified: false
+        codec: comfort-vivid-codec
+
+# Sensors that this device features (optional)
+sensors:
+  - temperature
+  - humidity
+  - light
+  - accelerometer
+  - hall effect
+  - moisture
+  - water
+  - digital input
+  - analog input
+  - pulse count
+  - smart valve
+  - battery
+
+# Dimensions in mm (optional)
+# Use width, height, length and/or diameter
+dimensions:
+  width: 43
+  length: 43
+  height: 22
+
+# Weight in grams (optional)
+weight: 38.6
+
+# Battery
+battery:
+  replaceable: true
+  type: CR2477
+
+# Operating conditions (optional)
+operatingConditions:
+  # Temperature (Celsius)
+  temperature:
+    min: 0
+    max: 60
+  # Relative humidity (fraction of 1)
+  relativeHumidity:
+    min: 0.05
+    max: 0.95
+
+# IP rating (optional)
+ipCode: IP65
+
+# Product and data sheet URLs (optional)
+productURL: https://tektelic.com/products/sensors/comfort-v2-base-smart-room-sensor/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTELIC-COMFORT-v2_Spec-Sheet_Apr-26.pdf
+
+# Photos
+photos:
+  main: comfort-v2.png
