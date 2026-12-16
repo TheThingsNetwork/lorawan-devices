@@ -1,5 +1,124 @@
-var sensor =
+function encodeCommands(input) {
+   var sensor = 
 {
+    "gnss_diagnostics": {
+        "num_satellites": {
+            "header": "0x0D 0x3C",
+            "data_size": 1,
+            "bit_start": 7,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "R",
+            "multiple": 0,
+            "port": 16,
+            "or_80_to_write": 1
+        },
+        "avg_satellite_snr": {
+            "header": "0x0D 0x64",
+            "data_size": 2,
+            "bit_start": 15,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": "0.1",
+            "access": "R",
+            "multiple": 0,
+            "port": 16,
+            "or_80_to_write": 1
+        },
+        "log_num": {
+            "header": "0x0D 0x0F",
+            "data_size": 2,
+            "bit_start": 15,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "R",
+            "multiple": 0,
+            "port": 16,
+            "or_80_to_write": 1
+        },
+        "fix_type": {
+            "header": "0x0D 0x95",
+            "data_size": 1,
+            "bit_start": 1,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "R",
+            "multiple": 0,
+            "port": 16,
+            "or_80_to_write": 1
+        },
+        "time_to_fix": {
+            "header": "0x0D 0x96",
+            "data_size": 2,
+            "bit_start": 15,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "R",
+            "multiple": 0,
+            "port": 16,
+            "or_80_to_write": 1
+        },
+        "fix_accuracy": {
+            "header": "0x0D 0x97",
+            "or_80_to_write": 1,
+            "port": 16,
+            "gnss_vertical_accuracy": {
+                "data_size": 4,
+                "bit_start": 31,
+                "bit_end": 16,
+                "type": "unsigned",
+                "round": 2,
+                "coefficient": 1,
+                "access": "R",
+                "multiple": 0
+            },
+            "gnss_horizontal_accuracy": {
+                "data_size": 4,
+                "bit_start": 15,
+                "bit_end": 0,
+                "type": "unsigned",
+                "round": 2,
+                "coefficient": 1,
+                "access": "R",
+                "multiple": 0
+            }
+        },
+        "ground_speed_accuracy": {
+            "header": "0x0D 0x98",
+            "data_size": 4,
+            "bit_start": 31,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": 3,
+            "coefficient": "0.001",
+            "access": "R",
+            "multiple": 0,
+            "port": 16,
+            "or_80_to_write": 1
+        },
+        "num_of_fixes": {
+            "header": "0x0D 0x99",
+            "data_size": 1,
+            "bit_start": 7,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "R",
+            "multiple": 0,
+            "port": 16,
+            "or_80_to_write": 1
+        }
+    },
     "loramac_config": {
         "join_mode": {
             "header": "0x10",
@@ -137,7 +256,7 @@ var sensor =
             "port": 100,
             "or_80_to_write": 1
         },
-        "ticks_normal_state": {
+        "ticks_mobility_state": {
             "header": "0x22",
             "data_size": 2,
             "bit_start": 15,
@@ -165,6 +284,19 @@ var sensor =
         },
         "ticks_accelerometer": {
             "header": "0x24",
+            "data_size": 2,
+            "bit_start": 15,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "RW",
+            "multiple": 0,
+            "port": 100,
+            "or_80_to_write": 1
+        },
+        "ticks_stillness_state": {
+            "header": "0x2F",
             "data_size": 2,
             "bit_start": 15,
             "bit_end": 0,
@@ -226,7 +358,7 @@ var sensor =
                 "bit_start": 23,
                 "bit_end": 16,
                 "type": "unsigned",
-                "round": 2,
+                "round": 1,
                 "coefficient": "0.1",
                 "access": "RW",
                 "multiple": 0
@@ -236,7 +368,7 @@ var sensor =
                 "bit_start": 15,
                 "bit_end": 8,
                 "type": "unsigned",
-                "round": 2,
+                "round": 1,
                 "coefficient": "0.1",
                 "access": "RW",
                 "multiple": 0
@@ -261,7 +393,7 @@ var sensor =
                 "bit_start": 23,
                 "bit_end": 16,
                 "type": "unsigned",
-                "round": 2,
+                "round": 1,
                 "coefficient": "0.1",
                 "access": "RW",
                 "multiple": 0
@@ -271,7 +403,7 @@ var sensor =
                 "bit_start": 15,
                 "bit_end": 8,
                 "type": "unsigned",
-                "round": 2,
+                "round": 1,
                 "coefficient": "0.1",
                 "access": "RW",
                 "multiple": 0
@@ -306,11 +438,11 @@ var sensor =
             "header": "0x2D",
             "or_80_to_write": 1,
             "port": 100,
-            "sh_buzz_when_to": {
+            "sh_buzz_trigger_type": {
                 "data_size": 5,
                 "bit_start": 33,
                 "bit_end": 32,
-                "type": "hexstring",
+                "type": "unsigned",
                 "round": "",
                 "coefficient": 1,
                 "access": "RW",
@@ -321,7 +453,7 @@ var sensor =
                 "bit_start": 31,
                 "bit_end": 24,
                 "type": "unsigned",
-                "round": 2,
+                "round": 1,
                 "coefficient": "0.1",
                 "access": "RW",
                 "multiple": 0
@@ -331,7 +463,7 @@ var sensor =
                 "bit_start": 23,
                 "bit_end": 16,
                 "type": "unsigned",
-                "round": 2,
+                "round": 1,
                 "coefficient": "0.1",
                 "access": "RW",
                 "multiple": 0
@@ -351,7 +483,7 @@ var sensor =
                 "bit_start": 7,
                 "bit_end": 0,
                 "type": "unsigned",
-                "round": 2,
+                "round": 1,
                 "coefficient": "0.1",
                 "access": "RW",
                 "multiple": 0
@@ -417,7 +549,7 @@ var sensor =
                 "bit_end": 40,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "1.07E-05",
+                "coefficient": "(90/2**23)",
                 "access": "RW",
                 "multiple": 0
             },
@@ -427,7 +559,7 @@ var sensor =
                 "bit_end": 16,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "2.15E-05",
+                "coefficient": "(180/2**23)",
                 "access": "RW",
                 "multiple": 0
             },
@@ -452,7 +584,7 @@ var sensor =
                 "bit_end": 40,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "1.07E-05",
+                "coefficient": "(90/2**23)",
                 "access": "RW",
                 "multiple": 0
             },
@@ -462,7 +594,7 @@ var sensor =
                 "bit_end": 16,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "2.15E-05",
+                "coefficient": "(180/2**23)",
                 "access": "RW",
                 "multiple": 0
             },
@@ -487,7 +619,7 @@ var sensor =
                 "bit_end": 40,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "1.07E-05",
+                "coefficient": "(90/2**23)",
                 "access": "RW",
                 "multiple": 0
             },
@@ -497,7 +629,7 @@ var sensor =
                 "bit_end": 16,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "2.15E-05",
+                "coefficient": "(180/2**23)",
                 "access": "RW",
                 "multiple": 0
             },
@@ -522,7 +654,7 @@ var sensor =
                 "bit_end": 40,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "1.07E-05",
+                "coefficient": "(90/2**23)",
                 "access": "RW",
                 "multiple": 0
             },
@@ -532,7 +664,7 @@ var sensor =
                 "bit_end": 16,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "2.15E-05",
+                "coefficient": "(180/2**23)",
                 "access": "RW",
                 "multiple": 0
             },
@@ -614,36 +746,11 @@ var sensor =
         }
     },
     "emergency_config": {
-        "emergency_state_trigger": {
-            "header": "0x38",
-            "or_80_to_write": 1,
-            "port": 100,
-            "emergency_trigger_by_ble_dz": {
-                "data_size": 1,
-                "bit_start": 1,
-                "bit_end": 1,
-                "type": "unsigned",
-                "round": "",
-                "coefficient": 1,
-                "access": "RW",
-                "multiple": 0
-            },
-            "emergency_trigger_by_gnss_dz": {
-                "data_size": 1,
-                "bit_start": 0,
-                "bit_end": 0,
-                "type": "unsigned",
-                "round": "",
-                "coefficient": 1,
-                "access": "RW",
-                "multiple": 0
-            }
-        },
         "emergency_state_led_config": {
             "header": "0x39",
             "or_80_to_write": 1,
             "port": 100,
-            "emergency_led_on_time": {
+            "emerg_led_active_on_time": {
                 "data_size": 4,
                 "bit_start": 31,
                 "bit_end": 24,
@@ -653,7 +760,7 @@ var sensor =
                 "access": "RW",
                 "multiple": 0
             },
-            "emergency_led_off_time": {
+            "emerg_led_active_off_time": {
                 "data_size": 4,
                 "bit_start": 23,
                 "bit_end": 16,
@@ -663,7 +770,7 @@ var sensor =
                 "access": "RW",
                 "multiple": 0
             },
-            "emergency_led_num_on_offs": {
+            "emerg_led_active_periodicity": {
                 "data_size": 4,
                 "bit_start": 15,
                 "bit_end": 8,
@@ -673,7 +780,7 @@ var sensor =
                 "access": "RW",
                 "multiple": 0
             },
-            "emergency_led_period": {
+            "emerg_led_active_period": {
                 "data_size": 4,
                 "bit_start": 7,
                 "bit_end": 0,
@@ -712,51 +819,23 @@ var sensor =
             "port": 100,
             "or_80_to_write": 1
         },
-        "pressure_threshold_max": {
+        "pressure_threshold": {
             "header": "0x3D",
-            "data_size": 4,
-            "bit_start": 31,
-            "bit_end": 16,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": "",
-            "access": "RW",
-            "multiple": 0,
-            "port": 100,
-            "or_80_to_write": 1
-        },
-        "pressure_threshold_min": {
-            "header": "0x3D",
-            "data_size": 4,
-            "bit_start": 15,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": "",
-            "access": "RW",
-            "multiple": 0,
-            "port": 100,
-            "or_80_to_write": 1
-        }
-    },
-    "accelerometer_config": {
-        "accelerometer_sensitivity": {
-            "header": "0x41",
             "or_80_to_write": 1,
             "port": 100,
-            "accelerometer_measurement_range": {
-                "data_size": 1,
-                "bit_start": 5,
-                "bit_end": 4,
+            "pressure_threshold_max": {
+                "data_size": 4,
+                "bit_start": 31,
+                "bit_end": 16,
                 "type": "unsigned",
                 "round": "",
                 "coefficient": 1,
                 "access": "RW",
                 "multiple": 0
             },
-            "accelerometer_sample_rate": {
-                "data_size": 1,
-                "bit_start": 2,
+            "pressure_threshold_min": {
+                "data_size": 4,
+                "bit_start": 15,
                 "bit_end": 0,
                 "type": "unsigned",
                 "round": "",
@@ -764,24 +843,13 @@ var sensor =
                 "access": "RW",
                 "multiple": 0
             }
-        },
-        "sleep_acceleration_threshold": {
+        }
+    },
+    "accelerometer_config": {
+        "accl_trigger_threshold": {
             "header": "0x42",
             "data_size": 2,
             "bit_start": 15,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": 3,
-            "coefficient": "0.001",
-            "access": "RW",
-            "multiple": 0,
-            "port": 100,
-            "or_80_to_write": 1
-        },
-        "timeout_to_sleep": {
-            "header": "0x43",
-            "data_size": 1,
-            "bit_start": 7,
             "bit_end": 0,
             "type": "unsigned",
             "round": "",
@@ -790,6 +858,44 @@ var sensor =
             "multiple": 0,
             "port": 100,
             "or_80_to_write": 1
+        },
+        "accl_event_grace_period": {
+            "header": "0x43",
+            "data_size": 2,
+            "bit_start": 15,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "RW",
+            "multiple": 0,
+            "port": 100,
+            "or_80_to_write": 1
+        },
+        "accl_tx": {
+            "header": "0x46",
+            "or_80_to_write": 1,
+            "port": 100,
+            "accl_alarms": {
+                "data_size": 1,
+                "bit_start": 0,
+                "bit_end": 0,
+                "type": "unsigned",
+                "round": "",
+                "coefficient": 1,
+                "access": "RW",
+                "multiple": 0
+            },
+            "accl_assist": {
+                "data_size": 1,
+                "bit_start": 1,
+                "bit_end": 1,
+                "type": "unsigned",
+                "round": "",
+                "coefficient": 1,
+                "access": "RW",
+                "multiple": 0
+            }
         }
     },
     "fall_config": {
@@ -1083,23 +1189,51 @@ var sensor =
                 "access": "RW",
                 "multiple": 0
             }
+        }
+    },
+    "temp_config": {
+        "temperature_sample_period_idle": {
+            "header": "0x60",
+            "data_size": 4,
+            "bit_start": 31,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "RW",
+            "multiple": 0,
+            "port": 100,
+            "or_80_to_write": 1
         },
-        "ble_dz0": {
-            "header": "0x58",
+        "temperature_sample_period_active": {
+            "header": "0x61",
+            "data_size": 4,
+            "bit_start": 31,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "RW",
+            "multiple": 0,
+            "port": 100,
+            "or_80_to_write": 1
+        },
+        "temperature_thresholds": {
+            "header": "0x62",
             "or_80_to_write": 1,
             "port": 100,
-            "ble_dz0_bd_addr": {
-                "data_size": 7,
-                "bit_start": 55,
+            "temperature_threshold_high": {
+                "data_size": 2,
+                "bit_start": 15,
                 "bit_end": 8,
-                "type": "hexstring",
+                "type": "signed",
                 "round": "",
                 "coefficient": 1,
                 "access": "RW",
                 "multiple": 0
             },
-            "ble_dz0_rssi": {
-                "data_size": 7,
+            "temperature_threshold_low": {
+                "data_size": 2,
                 "bit_start": 7,
                 "bit_end": 0,
                 "type": "signed",
@@ -1109,80 +1243,18 @@ var sensor =
                 "multiple": 0
             }
         },
-        "ble_dz1": {
-            "header": "0x59",
-            "or_80_to_write": 1,
+        "temperature_threshold_status": {
+            "header": "0x63",
+            "data_size": 1,
+            "bit_start": 0,
+            "bit_end": 0,
+            "type": "unsigned",
+            "round": "",
+            "coefficient": 1,
+            "access": "RW",
+            "multiple": 0,
             "port": 100,
-            "ble_dz1_bd_addr": {
-                "data_size": 7,
-                "bit_start": 55,
-                "bit_end": 8,
-                "type": "hexstring",
-                "round": "",
-                "coefficient": 1,
-                "access": "RW",
-                "multiple": 0
-            },
-            "ble_dz1_rssi": {
-                "data_size": 7,
-                "bit_start": 7,
-                "bit_end": 0,
-                "type": "signed",
-                "round": "",
-                "coefficient": 1,
-                "access": "RW",
-                "multiple": 0
-            }
-        },
-        "ble_dz2": {
-            "header": "0x5A",
-            "or_80_to_write": 1,
-            "port": 100,
-            "ble_dz2_bd_addr": {
-                "data_size": 7,
-                "bit_start": 55,
-                "bit_end": 8,
-                "type": "hexstring",
-                "round": "",
-                "coefficient": 1,
-                "access": "RW",
-                "multiple": 0
-            },
-            "ble_dz2_rssi": {
-                "data_size": 7,
-                "bit_start": 7,
-                "bit_end": 0,
-                "type": "signed",
-                "round": "",
-                "coefficient": 1,
-                "access": "RW",
-                "multiple": 0
-            }
-        },
-        "ble_dz3": {
-            "header": "0x5B",
-            "or_80_to_write": 1,
-            "port": 100,
-            "ble_dz3_bd_addr": {
-                "data_size": 7,
-                "bit_start": 55,
-                "bit_end": 8,
-                "type": "hexstring",
-                "round": "",
-                "coefficient": 1,
-                "access": "RW",
-                "multiple": 0
-            },
-            "ble_dz3_rssi": {
-                "data_size": 7,
-                "bit_start": 7,
-                "bit_end": 0,
-                "type": "signed",
-                "round": "",
-                "coefficient": 1,
-                "access": "RW",
-                "multiple": 0
-            }
+            "or_80_to_write": 1
         }
     },
     "battery_config": {
@@ -1240,7 +1312,7 @@ var sensor =
             "header": "0x6A",
             "or_80_to_write": 1,
             "port": 100,
-            "low_battery_led_on_time": {
+            "low_battery_led_active_on_time": {
                 "data_size": 4,
                 "bit_start": 31,
                 "bit_end": 24,
@@ -1250,7 +1322,7 @@ var sensor =
                 "access": "RW",
                 "multiple": 0
             },
-            "low_battery_led_off_time": {
+            "low_battery_led_active_off_time": {
                 "data_size": 4,
                 "bit_start": 23,
                 "bit_end": 16,
@@ -1260,7 +1332,7 @@ var sensor =
                 "access": "RW",
                 "multiple": 0
             },
-            "low_battery_led_num_on_offs": {
+            "low_battery_led_active_periodicity": {
                 "data_size": 4,
                 "bit_start": 15,
                 "bit_end": 8,
@@ -1270,7 +1342,7 @@ var sensor =
                 "access": "RW",
                 "multiple": 0
             },
-            "low_battery_led_period": {
+            "low_battery_led_active_period": {
                 "data_size": 4,
                 "bit_start": 7,
                 "bit_end": 0,
@@ -1282,39 +1354,9 @@ var sensor =
             }
         }
     },
-    "general": {
-        "avg_energy_trend_window": {
-            "header": "0x6B",
-            "data_size": 1,
-            "bit_start": 7,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": 1,
-            "access": "RW",
-            "multiple": 0,
-            "port": 100,
-            "or_80_to_write": 1
-        }
-    },
     "buzz_config": {
         "buzzer_disable_timeout": {
             "header": "0x6C",
-            "data_size": 1,
-            "bit_start": 7,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": 1,
-            "access": "RW",
-            "multiple": 0,
-            "port": 100,
-            "or_80_to_write": 1
-        }
-    },
-    "resp_config": {
-        "resp_format": {
-            "header": "0x6F",
             "data_size": 1,
             "bit_start": 7,
             "bit_end": 0,
@@ -1449,124 +1491,6 @@ var sensor =
             "access": "W",
             "multiple": 0,
             "port": 100,
-            "or_80_to_write": 1
-        }
-    },
-    "gnss_diagnostics": {
-        "num_satellites": {
-            "header": "0x0D 0x3C",
-            "data_size": 1,
-            "bit_start": 7,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": 1,
-            "access": "R",
-            "multiple": 0,
-            "port": 16,
-            "or_80_to_write": 1
-        },
-        "avg_satellite_snr": {
-            "header": "0x0D 0x64",
-            "data_size": 2,
-            "bit_start": 15,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": "0.1",
-            "access": "R",
-            "multiple": 0,
-            "port": 16,
-            "or_80_to_write": 1
-        },
-        "fix_type": {
-            "header": "0x0D 0x95",
-            "data_size": 1,
-            "bit_start": 1,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": 1,
-            "access": "R",
-            "multiple": 0,
-            "port": 16,
-            "or_80_to_write": 1
-        },
-        "time_to_fix": {
-            "header": "0x0D 0x96",
-            "data_size": 2,
-            "bit_start": 15,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": 1,
-            "access": "R",
-            "multiple": 0,
-            "port": 16,
-            "or_80_to_write": 1
-        },
-        "fix_accuracy": {
-            "header": "0x0D 0x97",
-            "or_80_to_write": 1,
-            "port": 16,
-            "gnss_vertical_accuracy": {
-                "data_size": 4,
-                "bit_start": 31,
-                "bit_end": 16,
-                "type": "unsigned",
-                "round": 2,
-                "coefficient": 1,
-                "access": "R",
-                "multiple": 0
-            },
-            "gnss_horizontal_accuracy": {
-                "data_size": 4,
-                "bit_start": 15,
-                "bit_end": 0,
-                "type": "unsigned",
-                "round": 2,
-                "coefficient": 1,
-                "access": "R",
-                "multiple": 0
-            }
-        },
-        "ground_speed_accuracy": {
-            "header": "0x0D 0x98",
-            "data_size": 4,
-            "bit_start": 31,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": 3,
-            "coefficient": "0.001",
-            "access": "R",
-            "multiple": 0,
-            "port": 16,
-            "or_80_to_write": 1
-        },
-        "num_of_fixes": {
-            "header": "0x0D 0x99",
-            "data_size": 1,
-            "bit_start": 7,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": 1,
-            "access": "R",
-            "multiple": 0,
-            "port": 16,
-            "or_80_to_write": 1
-        },
-        "log_num": {
-            "header": "0x0D 0x0F",
-            "data_size": 2,
-            "bit_start": 15,
-            "bit_end": 0,
-            "type": "unsigned",
-            "round": "",
-            "coefficient": 1,
-            "access": "R",
-            "multiple": 0,
-            "port": 16,
             "or_80_to_write": 1
         }
     },
@@ -1756,7 +1680,7 @@ var sensor =
                 "bit_end": 40,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "1.07E-05",
+                "coefficient": "(90/2**23)",
                 "access": "R",
                 "multiple": 0
             },
@@ -1766,7 +1690,7 @@ var sensor =
                 "bit_end": 16,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "2.15E-05",
+                "coefficient": "(180/2**23)",
                 "access": "R",
                 "multiple": 0
             },
@@ -1774,19 +1698,30 @@ var sensor =
                 "data_size": 9,
                 "bit_start": 15,
                 "bit_end": 0,
-                "type": "signed",
+                "type": "unsigned",
                 "round": 3,
-                "coefficient": "0.144958496",
+                "coefficient": "(9500/2**16)",
                 "access": "R",
-                "multiple": 0
+                "multiple": 0,
+                "addition": "-500"
             }
         },
         "log_all": {
             "header": "0x03",
             "or_80_to_write": "",
             "port": 15,
+            "fragment_number_3": {
+                "data_size": 13,
+                "bit_start": 103,
+                "bit_end": 96,
+                "type": "unsigned",
+                "round": "",
+                "coefficient": 1,
+                "access": "R",
+                "multiple": 1
+            },
             "year_3": {
-                "data_size": 12,
+                "data_size": 13,
                 "bit_start": 95,
                 "bit_end": 90,
                 "type": "unsigned",
@@ -1796,7 +1731,7 @@ var sensor =
                 "multiple": 1
             },
             "month_3": {
-                "data_size": 12,
+                "data_size": 13,
                 "bit_start": 89,
                 "bit_end": 86,
                 "type": "unsigned",
@@ -1806,7 +1741,7 @@ var sensor =
                 "multiple": 1
             },
             "day_3": {
-                "data_size": 12,
+                "data_size": 13,
                 "bit_start": 85,
                 "bit_end": 81,
                 "type": "unsigned",
@@ -1816,7 +1751,7 @@ var sensor =
                 "multiple": 1
             },
             "hour_3": {
-                "data_size": 12,
+                "data_size": 13,
                 "bit_start": 80,
                 "bit_end": 76,
                 "type": "unsigned",
@@ -1826,7 +1761,7 @@ var sensor =
                 "multiple": 1
             },
             "minute_3": {
-                "data_size": 12,
+                "data_size": 13,
                 "bit_start": 75,
                 "bit_end": 70,
                 "type": "unsigned",
@@ -1836,7 +1771,7 @@ var sensor =
                 "multiple": 1
             },
             "second_3": {
-                "data_size": 12,
+                "data_size": 13,
                 "bit_start": 69,
                 "bit_end": 64,
                 "type": "unsigned",
@@ -1846,56 +1781,48 @@ var sensor =
                 "multiple": 1
             },
             "latitude_3": {
-                "data_size": 12,
+                "data_size": 13,
                 "bit_start": 63,
                 "bit_end": 40,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "1.07E-05",
+                "coefficient": "(90/2**23)",
                 "access": "R",
                 "multiple": 1
             },
             "longitude_3": {
-                "data_size": 12,
+                "data_size": 13,
                 "bit_start": 39,
                 "bit_end": 16,
                 "type": "signed",
                 "round": 7,
-                "coefficient": "2.15E-05",
+                "coefficient": "(180/2**23)",
                 "access": "R",
                 "multiple": 1
             },
             "altitude_3": {
-                "data_size": 12,
+                "data_size": 13,
                 "bit_start": 15,
                 "bit_end": 0,
-                "type": "signed",
+                "type": "unsigned",
                 "round": 3,
-                "coefficient": "0.144958496",
+                "coefficient": "(9500/2**16)",
                 "access": "R",
-                "multiple": 1
+                "multiple": 1,
+                "addition": "-500"
             }
         }
     }
 }
- var BitManipulation = {
-    // a "class" that can perform bitwise operations on an unlimited amount of bits
-    // a replacement for "BigInt" since "BigInt" is not backwards compatible
-
-    // represents bits as an array of booleans
-
-    // you have to make sure everything is always a multiple of 8 otherwise ascii
-    // encoding is screwed up :(
-
-    __make_multiple_of_8: function (bits) {
+    function make_multiple_of_8 (bits) {
         // appends 0s to the bits until it's a multiple of 8
-        while (bits.length % 8 != 0) {
+        while (bits.length % 8 !== 0) {
             bits.unshift(false);
         }
-    },
+    }
 
-    __make_equal_number_of_bits: function (bits1, bits2) {
-        if (bits1.length == bits2.length) {
+    function make_equal_number_of_bits (bits1, bits2) {
+        if (bits1.length === bits2.length) {
             return
         }
         while (bits1.length > bits2.length) {
@@ -1904,15 +1831,15 @@ var sensor =
         while (bits2.length > bits1.length) {
             bits1.unshift(false);
         }
-    },
+    }
 
-    __remove_leading_zeros: function (bits) {
-        while ((bits[0] != true) && (bits.length > 1)) {
+    function remove_leading_zeros (bits) {
+        while ((bits[0] !== true) && (bits.length > 1)) {
             bits.shift()
         }
-    },
+    }
 
-    __make_copy: function (bits) {
+    function make_copy (bits) {
         // this function is needed since assignment in js doesn't actually make copies,
         // and I don't want any of the below functions to change the value of their arguments
         var new_bits = new Array(bits.length);
@@ -1920,19 +1847,23 @@ var sensor =
             new_bits[i] = Boolean(bits[i]);
         }
         return new_bits;
-    },
+    }
 
-    get_bits: function (literal, type) {
+    function get_bits (literal, type) {
         // literal is any datatype that is currently supported by this function:
         // SUPPORTS: unsigned, signed, string, hexstring, double
         var bit_arr = [];
         if (typeof (literal) == "number" && type === "unsigned") {
-            if (literal == 0) {
+            if (literal === 0) {
                 return [0];
             }
             while (literal > 0) {
-                bit_arr.unshift(Boolean(literal % 2));
-                literal = Math.floor(literal / 2);
+                if(isFinite(literal)){
+                    bit_arr.unshift(Boolean(literal % 2));
+                    literal = Math.floor(literal / 2);
+                } else {
+                    return 0;
+                }
             }
 
         } else if (typeof (literal) == "number" && type === "signed") {
@@ -1950,11 +1881,11 @@ var sensor =
                 literal = Math.floor(literal / 2);
             }
 
-            this.__make_multiple_of_8(bit_arr)
+            make_multiple_of_8(bit_arr)
 
             if (negative) {
                 // turning into two's complement
-                bit_arr = this.NOT(bit_arr) // bitwise not all bits
+                bit_arr = NOT(bit_arr) // bitwise not all bits
                 // adding one to the negated array
                 var carry = 1;
                 var index = bit_arr.length - 1 // we'll be iterating backwards until index = 0 or carry = 0
@@ -1984,44 +1915,43 @@ var sensor =
                 result += bits;
             }
             bit_arr = result.split("").map(function (val){
-                return val == '1';
+                return val === '1';
             });
         } else if (typeof (literal) == "string" && type === "string") {
-            for (var i = 0; i < literal.length; i++) {
-                var char_val = literal[i].charCodeAt(0);
+            for (var j = 0; j < literal.length; j++) {
+                var char_val = literal[j].charCodeAt(0);
                 var char_bits = this.get_bits(char_val, "unsigned")
-                this.__make_multiple_of_8(char_bits)
+                make_multiple_of_8(char_bits)
                 bit_arr = bit_arr.concat(char_bits);
             }
         } else if (typeof (literal) == "string" && type === "hexstring") {
-            var string;
-            if (literal.length % 2 === 0) {
-                string = literal.split("")
-            } else {
-                string = ("0"+literal).split("")
+            var string = "";
+            string += literal;
+            if (literal.length % 2 !== 0) {
+                string = "0" + string;
             }
             var byte_array = []
             while (string.length > 0) {
-                byte_array = byte_array.concat( parseInt("0x"+(string.splice(0, 2)).join("")) )
+                var splice = string.substring(0, 2)
+                string = string.substring(2)
+                byte_array.push(parseInt(splice, 16))
             }
 
-            for (var i = 0; i < byte_array.length; i++){
-                var byte = byte_array[i];
-                var byte_bits = byte.toString(2)
-                    .split("")
-                    .map(function(el) { return el !== "0"; })
-                this.__make_multiple_of_8(byte_bits)
+            for (var k = 0; k < byte_array.length; k++){
+                var byte = byte_array[k];
+                var byte_bits = byte.toString(2).split("").map((el)=>el !== "0")
+                make_multiple_of_8(byte_bits)
                 bit_arr = bit_arr.concat(byte_bits);
             }
 
         }
 
-        this.__remove_leading_zeros(bit_arr);
-        this.__make_multiple_of_8(bit_arr);
+        remove_leading_zeros(bit_arr);
+        make_multiple_of_8(bit_arr);
         return bit_arr;
-    },
+    }
 
-    init_mask: function (length, val) {
+    function init_mask (length, val) {
         // returns a mask of 1s or 0s, as given by the "val" argument
         if (val === undefined) {
             val = true;
@@ -2032,11 +1962,11 @@ var sensor =
             mask[i] = val;
         }
         return mask;
-    },
+    }
 
-    to_byte_arr: function (bits, size) {
-        this.__remove_leading_zeros(bits);
-        this.__make_multiple_of_8(bits);
+    function to_byte_arr (bits, size) {
+        remove_leading_zeros(bits);
+        make_multiple_of_8(bits);
 
         var bytes_arr = new Array(bits.length / 8);
         for (var i = 0; i < bits.length; i += 8) {
@@ -2058,362 +1988,369 @@ var sensor =
             bytes_arr.unshift(0);
         }
         return bytes_arr;
-    },
+    }
 
-    shift_left: function (bits, shift_val) {
+    function shift_left (bits, shift_val) {
         var new_bits = new Array(bits.length + shift_val);
         for (var i = 0; i < bits.length; i++) {
             new_bits[i] = Boolean(bits[i]);
         }
-        for (var i = bits.length; i < new_bits.length; i++) {
-            new_bits[i] = false;
-        }
-
-        this.__remove_leading_zeros(new_bits);
-        this.__make_multiple_of_8(new_bits);
-        return new_bits;
-    },
-
-    shift_right: function (bits, shift_val) {
-        var new_bits = new Array(bits.length);
-
-        for (var j = 0; j < shift_val; j++) {
+        for (var j = bits.length; j < new_bits.length; j++) {
             new_bits[j] = false;
         }
-        for (var i = 0; i < bits.length - shift_val; i++) {
-            new_bits[i + shift_val] = Boolean(bits[i]);
-        }
 
-        this.__remove_leading_zeros(new_bits);
-        this.__make_multiple_of_8(new_bits);
+        remove_leading_zeros(new_bits);
+        make_multiple_of_8(new_bits);
         return new_bits;
-    },
+    }
 
-    AND: function (bits1, bits2) {
+    function AND (bits1, bits2) {
         // returns bits1 & bits2
-        var bits1_copy = this.__make_copy(bits1);
-        var bits2_copy = this.__make_copy(bits2);
+        var bits1_copy = make_copy(bits1);
+        var bits2_copy = make_copy(bits2);
 
-        this.__make_equal_number_of_bits(bits1_copy, bits2_copy);
+        make_equal_number_of_bits(bits1_copy, bits2_copy);
         var new_bits = new Array(bits1_copy.length);
         for (var i = 0; i < bits1_copy.length; i++) {
             new_bits[i] = Boolean(bits1_copy[i] & bits2_copy[i]);
         }
 
-        this.__remove_leading_zeros(new_bits);
-        this.__make_multiple_of_8(new_bits);
+        remove_leading_zeros(new_bits);
+        make_multiple_of_8(new_bits);
         return new_bits;
-    },
+    }
 
-    OR: function (bits1, bits2) {
+    function OR(bits1, bits2) {
         // returns bits1 | bits2
-        var bits1_copy = this.__make_copy(bits1);
-        var bits2_copy = this.__make_copy(bits2);
-        this.__make_equal_number_of_bits(bits1_copy, bits2_copy);
+        var bits1_copy = make_copy(bits1);
+        var bits2_copy = make_copy(bits2);
+        make_equal_number_of_bits(bits1_copy, bits2_copy);
         var new_bits = new Array(bits1_copy.length);
 
         for (var i = 0; i < bits1_copy.length; i++) {
             new_bits[i] = Boolean(bits1_copy[i] | bits2_copy[i]);
         }
 
-        this.__remove_leading_zeros(new_bits);
-        this.__make_multiple_of_8(new_bits);
+        remove_leading_zeros(new_bits);
+        make_multiple_of_8(new_bits);
 
         return new_bits;
-    },
+    }
 
-    XOR: function (bits1, bits2) {
-        // returns bits1 ^ bits2
-        var bits1_copy = this.__make_copy(bits1);
-        var bits2_copy = this.__make_copy(bits2);
-        this.__make_equal_number_of_bits(bits1_copy, bits2_copy);
-        var new_bits = new Array(bits1.length);
-
-        for (var i = 0; i < bits1_copy.length; i++) {
-            new_bits[i] = Boolean(bits1_copy[i] ^ bits2_copy[i]);
-        }
-
-        this.__remove_leading_zeros(new_bits);
-        this.__make_multiple_of_8(new_bits);
-
-        return new_bits;
-    },
-
-    NOT: function (bits) {
+    function NOT (bits) {
         // return !bits
-        var bits_copy = this.__make_copy(bits);
+        var bits_copy = make_copy(bits);
         var new_bits = new Array(bits.length);
         for (var i = 0; i < bits_copy.length; i++) {
             new_bits[i] = !bits_copy[i];
         }
         return new_bits
-    },
-}
-
-// polyfill for backward compatibility with ES 5 and Nashorn
-if (!Object.values) {
-    Object.values = function (obj) {
-        return Object.keys(obj).map(function(e) {
-            return obj[e]
-        })
-    };
-}
-
-function check_command(group_or_field, lookup) {
-    // returns true if an individual command is valid, and false otherwise
-
-    // There are 2 things we need to check:
-    //    1. Access - read-only? write-only?
-    //    2. Number of fields
-
-    if (group_or_field.hasOwnProperty("read")) {
-        if (lookup["access"] == "W") {
-            return {status: false, error_code: 'Tried reading from write-only field'};
-        }
-        else if ( typeof(group_or_field["read"]) == "object" ) {
-            return {status: false, error_code: 'Syntax error, read commands cannot be of type "object"'};
-        }
     }
-    else if (group_or_field.hasOwnProperty("write")) {
-        if (lookup["access"] == "R") {
-            return {status: false, error_code: 'Tried writing to read-only field'};
-        }
-        if (typeof(group_or_field["write"]) === "object") {
-            var fields = Object.keys(group_or_field["write"]);
-            if (fields.length != Object.keys(lookup).length - 3) {
-                return {status: false, error_code: 'Invalid number of fields in group'};
+
+    if (!Object.values) {
+        Object.values = function (obj) {
+            return Object.keys(obj).map(function(e) {
+                return obj[e]
+            })
+        };
+    }
+
+    function check_command(group_or_field, lookup) {
+        // returns true if an individual command is valid, and false otherwise
+
+        // There are 2 things we need to check:
+        //    1. Access - read-only? write-only?
+        //    2. Number of fields
+
+        if (group_or_field.hasOwnProperty("read")) {
+            if (lookup["access"] === "W") {
+                return {status: false, error_code: 'Tried reading from write-only field'};
             }
-            for (var i = 0; i < fields.length; i++) {
-                if (lookup[fields[i]] === undefined) {
-                    return {status: false, error_code: 'Field "' + fields[i] + '" does not exist'}
+            else if ( typeof(group_or_field["read"]) == "object" ) {
+                return {status: false, error_code: 'Syntax error, read commands cannot be of type "object"'};
+            }
+        }
+        else if (group_or_field.hasOwnProperty("write")) {
+            if (lookup["access"] === "R") {
+                return {status: false, error_code: 'Tried writing to read-only field'};
+            }
+            if (typeof(group_or_field["write"]) === "object") {
+                var fields = Object.keys(group_or_field["write"]);
+                if (fields.length !== Object.keys(lookup).length - 3) {
+                    return {status: false, error_code: 'Invalid number of fields in group'};
+                }
+                for (var i = 0; i < fields.length; i++) {
+                    if (lookup[fields[i]] === undefined) {
+                        return {status: false, error_code: 'Field "' + fields[i] + '" does not exist'}
+                    }
+                }
+            }
+
+        }
+        return {status: true, error_code: "No error"};
+    }
+
+    function is_valid(commands, sensor) {
+        // returns true if commands are valid, returns false otherwise
+        var valid = true;
+        var categories = Object.keys(commands);
+        for (var i = 0; i < categories.length; i++) {
+            var category_str = categories[i];
+            var category = commands[category_str];
+
+            var groups_and_fields = Object.keys(commands[category_str]);
+            for (var j = 0; j < groups_and_fields.length; j++) {
+                var group_or_field_str = groups_and_fields[j];
+                var group_or_field = category[group_or_field_str];
+
+                var lookup = sensor[category_str][group_or_field_str];
+                var msg
+                if (lookup === undefined) {
+                    msg = (category_str + " -> " + group_or_field_str);
+                    return {valid: false, message: msg, error_code: 'Field/group "' + group_or_field_str + '" does not exist'};
+                }
+
+                valid = check_command(group_or_field, lookup);
+                if (!valid["status"]) {
+                    msg = (category_str + " -> " + group_or_field_str);
+                    return {valid: false, message: msg, error_code: valid["error_code"]};
                 }
             }
         }
+        return {valid: true, message: "no message", error_code: "no error code"};
+    }
+
+    function write_bits(write_value, start_bit, end_bit, type, current_bits) {
+        // write the bits in write_value to the specified location in current_bits and returns the result as a bit array
+        // Arguments:
+        //      write_value [Number or String] - value to write to "current_bits"
+        //      start_bit [Number] - start bit to write to
+        //      end_bit [Number] - end bit to write to
+        //      type [String] - apply type to the value
+        //      current_bits [Bit Array] - bits to write "write_value" to
+        if (current_bits === undefined) {
+            current_bits = get_bits(0);
+        }
+
+        var bits_to_write = get_bits(write_value, type);
+
+        var length = Number(start_bit) - Number(end_bit) + 1;
+        var mask = init_mask(length);
+
+        bits_to_write = AND(bits_to_write, mask);                   // AND bits_to_write with a mask of 1s
+        bits_to_write = shift_left(bits_to_write, end_bit);       // Shift the bits_to_write to start_bit
+
+        current_bits = OR(current_bits, bits_to_write);              // OR the bits_to_write with the current_bits
+
+        return current_bits;
+    }
+
+    function format_header(header, read, or_80_to_write) {
+        // takes in the header as a string, and handles the case of where the header is 2 bytes long
+        var headersStr = header.split(" ")
+        var headersInt = [];
+        for (var i = 0; i < headersStr.length; i++) {
+            var int = parseInt(headersStr[i]);
+            if (!read && parseInt(or_80_to_write) === 1) {
+                int = int | 0x80
+            }
+            headersInt.push(int)
+        }
+        return headersInt
 
     }
-    return {status: true, error_code: "No error"};
-}
 
-function is_valid(commands, sensor) {
-    // returns true if commands are valid, returns false otherwise
-    var valid = true;
-    var categories = Object.keys(commands);
-    for (var i = 0; i < categories.length; i++) {
-        var category_str = categories[i];
-        var category = commands[category_str];
-
-        var groups_and_fields = Object.keys(commands[category_str]);
-        for (var j = 0; j < groups_and_fields.length; j++) {
-            var group_or_field_str = groups_and_fields[j];
-            var group_or_field = category[group_or_field_str];
-
-            var lookup = sensor[category_str][group_or_field_str];
-            if (lookup === undefined) {
-                var msg = (category_str + " -> " + group_or_field_str);
-                return {valid: false, message: msg, error_code: 'Field/group "' + group_or_field_str + '" does not exist'};
-            }
-
-            valid = check_command(group_or_field, lookup);
-            if (!valid["status"]) {
-                var msg = (category_str + " -> " + group_or_field_str);
-                return {valid: false, message: msg, error_code: valid["error_code"]};
-            }
+    function write_to_port(bytes, port, encoded_data) {
+        // write "bytes" to the appropriate "port" in "encoded_data"
+        if (encoded_data.hasOwnProperty(port)) {
+            // try pushing "bytes" onto the appropriate port in "encoded_data"
+            encoded_data[port] = encoded_data[port].concat(bytes);
+        }
+        else {
+            // if the port doesn't exist as a key yet, create the key and push "bytes" onto it
+            encoded_data[port] = bytes;
         }
     }
-    return {valid: true, message: "no message", error_code: "no error code"};
-}
 
-function write_bits(write_value, start_bit, end_bit, type, current_bits) {
-    // write the bits in write_value to the specified location in current_bits and returns the result as a bit array
-    // Arguments:
-    //      write_value [Number or String] - value to write to "current_bits"
-    //      start_bit [Number] - start bit to write to
-    //      end_bit [Number] - end bit to write to
-    //      type [String] - apply type to the value
-    //      current_bits [Bit Array] - bits to write "write_value" to
-    if (current_bits === undefined) {
-        current_bits = BitManipulation.get_bits(0);
+    function encode_read(lookup, encoded_data) {
+        var bytes = format_header(lookup["header"], true, lookup["or_80_to_write"]);
+        write_to_port(bytes, lookup["port"], encoded_data);
     }
 
-    var bits_to_write = BitManipulation.get_bits(write_value, type);
-
-    var length = Number(start_bit) - Number(end_bit) + 1;
-    var mask = BitManipulation.init_mask(length);
-
-    bits_to_write = BitManipulation.AND(bits_to_write, mask);                   // AND bits_to_write with a mask of 1s
-    bits_to_write = BitManipulation.shift_left(bits_to_write, end_bit);       // Shift the bits_to_write to start_bit
-
-    current_bits = BitManipulation.OR(current_bits, bits_to_write);              // OR the bits_to_write with the current_bits
-
-    return current_bits;
-}
-
-function format_header(header, read, or_80_to_write) {
-    // takes in the header as a string, and handles the case of where the header is 2 bytes long
-    var headersStr = header.split(" ")
-    var headersInt = [];
-    for (var i = 0; i < headersStr.length; i++) {
-        var int = parseInt(headersStr[i]);
-        if (!read && or_80_to_write == "1") {
-            int = int | 0x80
+    function coefficient_to_number(coefficient) {
+        if (coefficient === "" || coefficient === undefined || coefficient === null) {
+            return 1;
         }
-        headersInt.push(int)
-    }
-    return headersInt
+        if (typeof coefficient === "number") {
+            return coefficient;
+        }
 
-}
+        var expression = String(coefficient).trim();
+        var number = Number(expression);
+        if (!isNaN(number)) {
+            return number;
+        }
 
-function write_to_port(bytes, port, encoded_data) {
-    // write "bytes" to the appropriate "port" in "encoded_data"
-    if (encoded_data.hasOwnProperty(port)) {
-        // try pushing "bytes" onto the appropriate port in "encoded_data"
-        encoded_data[port] = encoded_data[port].concat(bytes);
-    }
-    else {
-        // if the port doesn't exist as a key yet, create the key and push "bytes" onto it
-        encoded_data[port] = bytes;
-    }
-}
+        expression = expression.replace(/^\((.*)\)$/, "$1").replace(/\s+/g, "");
+        var fraction = expression.split("/");
+        if (fraction.length === 2) {
+            var numerator = Number(fraction[0]);
+            var denominator = fraction[1];
+            if (denominator.indexOf("**") !== -1) {
+                var power = denominator.split("**");
+                denominator = Math.pow(Number(power[0]), Number(power[1]));
+            } else {
+                denominator = Number(denominator);
+            }
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-function encode_read(lookup, encoded_data) {
-    var bytes = format_header(lookup["header"], true, lookup["or_80_to_write"]);
-    write_to_port(bytes, lookup["port"], encoded_data);
-}
+            if (!isNaN(numerator) && !isNaN(denominator)) {
+                return numerator / denominator;
+            }
+        }
 
-function encode_write_field(command, lookup, encoded_data) {
-    var bytes = format_header(lookup["header"], false, lookup["or_80_to_write"]);
-
-    var value = command["write"];
-    if ( (lookup["type"] !== "string") && (lookup["type"] !== "hexstring") ) {
-        value = Number(value) - Number(lookup["addition"] ? lookup["addition"] : 0)
-        value = Number(value)/Number(lookup["coefficient"]);
-        // TODO: ideally this should be done inside of write_bits, not before it
+        throw new Error("Invalid coefficient: " + coefficient);
     }
 
-    var written_bits = write_bits(
-        value,
-        parseInt(lookup["bit_start"]),
-        parseInt(lookup["bit_end"]),
-        lookup["type"],
-        0
-    );
+    function encode_write_field(command, lookup, encoded_data) {
+        var bytes = format_header(lookup["header"], false, lookup["or_80_to_write"]);
 
-    if ( (lookup["multiple"] == 0) || (lookup["multiple"] === undefined) ) {
-        var size = lookup["data_size"];
-    }
-    else {
-        var size = written_bits.length/8;
-    }
-
-    var written_bytes = BitManipulation.to_byte_arr(written_bits, size);
-    bytes = bytes.concat(written_bytes);
-
-    write_to_port(bytes, lookup["port"], encoded_data);     // Add the bytes to the appropriate port in "encoded data"
-}
-
-function encode_write_group(commands, group_lookup, encoded_data) {
-    var header = group_lookup["header"];
-    var bytes = format_header(header, false, group_lookup["or_80_to_write"]);
-
-    var written_bits = BitManipulation.get_bits(0);
-    var field_names = Object.keys(commands["write"])
-    var values = Object.values(commands["write"]);
-
-    var bytes_num = parseInt(group_lookup[field_names[0]]["data_size"]);
-    var multiple_field_bits = [];    // A variable to contain the bits of the "multiple" field if it exists
-
-    for (var i = 0; i < field_names.length; i++) {
-        var field_name = field_names[i];
-        var lookup = group_lookup[field_name];
-
-        var value = values[i];
-
+        var value = command["write"];
         if ( (lookup["type"] !== "string") && (lookup["type"] !== "hexstring") ) {
             value = Number(value) - Number(lookup["addition"] ? lookup["addition"] : 0)
-            value = Number(value)/Number(lookup["coefficient"]);
+            value = Number(value)/coefficient_to_number(lookup["coefficient"]);
             // TODO: ideally this should be done inside of write_bits, not before it
         }
 
-        if( (lookup["multiple"] == 0) || (lookup["multiple"] === undefined) ) {
-            written_bits = write_bits(
-                value,
-                parseInt(lookup["bit_start"]),
-                parseInt(lookup["bit_end"]),
-                lookup["type"],
-                written_bits
-            );
+        var written_bits = write_bits(
+            value,
+            parseInt(lookup["bit_start"]),
+            parseInt(lookup["bit_end"]),
+            lookup["type"],
+            0
+        );
+        var size
+        if ( (lookup["multiple"] === 0) || (lookup["multiple"] === undefined) ) {
+            size = lookup["data_size"];
         }
         else {
-            multiple_field_bits = BitManipulation.get_bits(value, lookup["type"]);
-            bytes_num += multiple_field_bits.length/8;
+            size = written_bits.length/8;
         }
+
+        var written_bytes = to_byte_arr(written_bits, size);
+        bytes = bytes.concat(written_bytes);
+
+        write_to_port(bytes, lookup["port"], encoded_data);     // Add the bytes to the appropriate port in "encoded data"
     }
 
-    written_bits = written_bits.concat(multiple_field_bits);  // must add multiple_field_bits at the end
+    function encode_write_group(commands, group_lookup, encoded_data) {
+        var header = group_lookup["header"];
+        var bytes = format_header(header, false, group_lookup["or_80_to_write"]);
 
-    var written_bytes = BitManipulation.to_byte_arr(written_bits, bytes_num);
-    bytes = bytes.concat(written_bytes)
+        var written_bits = get_bits(0);
+        var field_names = Object.keys(commands["write"])
+        var values = Object.values(commands["write"]);
 
-    write_to_port(bytes, group_lookup["port"], encoded_data);
-}
+        var bytes_num = parseInt(group_lookup[field_names[0]]["data_size"]);
+        var multiple_field_bits = [];    // A variable to contain the bits of the "multiple" field if it exists
 
-function encode(commands, sensor) {
-    // encodes the commands object into a nested array of bytes
+        for (var i = 0; i < field_names.length; i++) {
+            var field_name = field_names[i];
+            var lookup = group_lookup[field_name];
 
-    var valid = is_valid(commands, sensor);
-    if (!valid["valid"]) {
-        // check if commands is valid. If not, raise an error
-        var message = "Commands are invalid, failed at: " + valid["message"];
-        var error_code = valid["error_code"];
+            var value = values[i];
 
-        return {error : message, error_code: error_code};
-    }
+            if ( (lookup["type"] !== "string") && (lookup["type"] !== "hexstring") ) {
+                value = Number(value) - Number(lookup["addition"] ? lookup["addition"] : 0)
+                value = Number(value)/coefficient_to_number(lookup["coefficient"]);
+                // TODO: ideally this should be done inside of write_bits, not before it
+            }
 
-    var lookup_all = JSON.parse(JSON.stringify(sensor));   // clones the sensor json
-    var encoded_data = {};
-    var categories = Object.keys(commands);
-    for (var i = 0; i < categories.length; i++) {   // iterates over the categories of commands
-        var command_categories = commands[categories[i]];
-        var lookup_categories = lookup_all[categories[i]];
-
-        var groups_and_fields = Object.keys(command_categories);
-        for (var j = 0; j < groups_and_fields.length; j++) {    // iterates over the groups of commands
-            var command = command_categories[groups_and_fields[j]];
-            var lookup = lookup_categories[groups_and_fields[j]];
-
-            // Now that we are iterating over all of the commands, the cases that we have to handle are as such:
-            //  1. The read case -> handled by encode_read(...)
-            //  2. The write case where the current key is a field -> handled by encode_write_field(...)
-            //  3. The write case where the current key is a group -> handled by encode_write_group(...)
-
-            // Within cases 2 and 3, there is the case of "multiple" or not "multiple". These cases are handled
-            // inside of their corresponding functions
-
-            var case_1 = command.hasOwnProperty("read");
-            var case_2 = command.hasOwnProperty("write") && (typeof(command["write"]) != "object");
-            var case_3 = !(case_1 || case_2);
-
-            if (case_1) {
-                encode_read(lookup, encoded_data);
-            } else if (case_2) {
-                encode_write_field(command, lookup, encoded_data);
-            } else if (case_3) {
-                encode_write_group(command, lookup, encoded_data); }
-
-
+            if( (lookup["multiple"] === 0) || (lookup["multiple"] === undefined) ) {
+                written_bits = write_bits(
+                    value,
+                    parseInt(lookup["bit_start"]),
+                    parseInt(lookup["bit_end"]),
+                    lookup["type"],
+                    written_bits
+                );
+            }
+            else {
+                multiple_field_bits = get_bits(value, lookup["type"]);
+                bytes_num += multiple_field_bits.length/8;
+            }
         }
+
+        written_bits = written_bits.concat(multiple_field_bits);  // must add multiple_field_bits at the end
+
+        var written_bytes = to_byte_arr(written_bits, bytes_num);
+        bytes = bytes.concat(written_bytes)
+
+        write_to_port(bytes, group_lookup["port"], encoded_data);
     }
-    return encoded_data;
+
+    function encode(commands, sensor) {
+        // encodes the commands object into a nested array of bytes
+
+        var valid = is_valid(commands, sensor);
+        if (!valid["valid"]) {
+            // check if commands is valid. If not, raise an error
+            var message = "Commands are invalid, failed at: " + valid["message"];
+            var error_code = valid["error_code"];
+
+            return {error : message, error_code: error_code};
+        }
+
+        var lookup_all = JSON.parse(JSON.stringify(sensor));   // clones the sensor json
+        var encoded_data = {};
+        var categories = Object.keys(commands);
+        for (var i = 0; i < categories.length; i++) {   // iterates over the categories of commands
+            var command_categories = commands[categories[i]];
+            var lookup_categories = lookup_all[categories[i]];
+
+            var groups_and_fields = Object.keys(command_categories);
+            for (var j = 0; j < groups_and_fields.length; j++) {    // iterates over the groups of commands
+                var command = command_categories[groups_and_fields[j]];
+                var lookup = lookup_categories[groups_and_fields[j]];
+
+                // Now that we are iterating over all of the commands, the cases that we have to handle are as such:
+                //  1. The read case -> handled by encode_read(...)
+                //  2. The write case where the current key is a field -> handled by encode_write_field(...)
+                //  3. The write case where the current key is a group -> handled by encode_write_group(...)
+
+                // Within cases 2 and 3, there is the case of "multiple" or not "multiple". These cases are handled
+                // inside of their corresponding functions
+
+                var case_1 = command.hasOwnProperty("read");
+                var case_2 = command.hasOwnProperty("write") && (typeof(command["write"]) != "object");
+                var case_3 = !(case_1 || case_2);
+
+                if (case_1) {
+                    encode_read(lookup, encoded_data);
+                } else if (case_2) {
+                    encode_write_field(command, lookup, encoded_data);
+                } else if (case_3) {
+                    encode_write_group(command, lookup, encoded_data); }
+
+
+            }
+        }
+        return encoded_data;
+    }
+
+    return encode(input, sensor);
 }
 
 function encodeDownlink(input) {
-    var result = encode(input.data, sensor);
-    var portNumber = Object.keys(result)[0];
-    var bytes = result[portNumber];
-
+    var result = encodeCommands(input.data);
+    if (result.error) {
+        return { errors: [result.error] };
+    }
+    var ports = Object.keys(result);
+    if (ports.length !== 1) {
+        return { errors: ['Commands must target exactly one port'] };
+    }
     return {
-        'bytes': bytes,
-        'port': portNumber
+        bytes: result[ports[0]],
+        fPort: Number(ports[0])
     };
 }

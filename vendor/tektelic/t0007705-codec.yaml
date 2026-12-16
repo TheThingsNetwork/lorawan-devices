@@ -1,5 +1,5 @@
 uplinkDecoder:
-  fileName: decoder_seal.js
+  fileName: decoder_seal-legacy.js
   examples:
     - description: Battery Lifetime Percentage
       input:
@@ -15,7 +15,7 @@ uplinkDecoder:
         warnings: []
 
 downlinkEncoder:
-  fileName: encoder_seal.js
+  fileName: encoder_seal-legacy.js
   examples:
     - description: Core Ticks Configuration Downlink
       input:
