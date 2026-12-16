@@ -1,29 +1,39 @@
 uplinkDecoder:
-  fileName: decoder_orca_industrial_gps_asset_tracker.js
+  fileName: decoder_orca.js
   examples:
-    - description: Acceleration Alarm and MCU Temperature Uplink
+    - description: Temperature and Battery Uplink
       input:
         fPort: 10
-        bytes: [0x00, 0x00, 0x01, 0x00, 0x67, 0x01, 0x5A]
+        bytes: [0x00, 0x67, 0x00, 0xE6, 0x01, 0xBA, 0x64]
       output:
         data:
-          port: '10'
-          raw: '[00, 00, 01, 00, 67, 01, 5A]'
-          sensor_data:
-            acceleration_alarm: 1
-            temperature: 34.6
+          raw: '00 67 00 E6 01 BA 64'
+          fPort: 10
+          temperature: '23.0'
+          battery1_status:
+            voltage_1: '3.50'
+            eos_alert_1: 'Inactive'
         errors: []
         warnings: []
 
 downlinkEncoder:
-  fileName: encoder_orca_industrial_gps_asset_tracker.js
+  fileName: encoder_orca.js
   examples:
-    - description: Accelerometer Mode Downlink
+    - description: Set Core Tick To 15 Minutes
       input:
         data:
-          accelerometer_config:
-            accelerometer_mode:
+          periodic_tx_config:
+            seconds_per_core_tick:
+              write: 900
+      output:
+        bytes: [160, 0, 0, 3, 132]
+        fPort: 100
+    - description: Read Core Tick
+      input:
+        data:
+          periodic_tx_config:
+            seconds_per_core_tick:
               read: true
       output:
-        bytes: [64]
-        port: '100'
+        bytes: [32]
+        fPort: 100
