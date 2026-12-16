@@ -2,12 +2,12 @@
 # For documentation on writing encoders and decoders, see: https://thethingsstack.io/integrations/payload-formatters/javascript/
 uplinkDecoder:
   fileName: busylight.js
-  # Examples (optional)
+  # Examples
   examples:
-    - description: Ontime 10
+    - description: Uplink HW 12
       input:
         fPort: 15
-        bytes: [208, 255, 255, 255, 30, 0, 0, 0, 8, 0, 0, 0, 6, 0, 0, 0, 0, 0, 255, 255, 0, 41, 12, 1]
+        bytes: [0xD0, 0xFF, 0xFF, 0xFF, 0x1E, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x0, 0x29, 0x0C, 0x01]
       output:
         data:
           RSSI: -48
@@ -24,12 +24,76 @@ uplinkDecoder:
           sw_rev: 41
         errors: []
         warnings: []
+    - description: Uplink HW 15
+      input:
+        fPort: 15
+        bytes: [0xD0, 0xFF, 0xFF, 0xFF, 0x1E, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x0, 0x29, 0x0F, 0x01, 0x01]
+      output:
+        data:
+          RSSI: -48
+          SNR: 30
+          adr_state: 1
+          high_brightness_mode: 1
+          hw_rev: 15
+          lastcolor_blue: 0
+          lastcolor_green: 255
+          lastcolor_offtime: 0
+          lastcolor_ontime: 255
+          lastcolor_red: 0
+          messages_received: 8
+          messages_send: 6
+          sw_rev: 41
+        errors: []
+        warnings: []
+    - description: Uplink HW 30
+      input:
+        fPort: 15
+        bytes: [0x08, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x0, 0x29, 0x0F, 0x01, 0x02, 0x10, 0x01]
+      output:
+        data:
+          high_brightness_mode: 1
+          hw_rev: 15
+          lastcolor_blue: 0
+          lastcolor_green: 255
+          lastcolor_offtime: 0
+          lastcolor_ontime: 255
+          lastcolor_red: 0
+          messages_received: 8
+          messages_send: 6
+          sound_duration: 16
+          sound_no: 1
+          sound_volume: 2
+          sw_rev: 41
+        errors: []
+        warnings: []
+    - description: Uplink HW 40
+      input:
+        fPort: 15
+        bytes: [0x08, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x0, 0x29, 0x0F, 0x01, 0x02, 0x10, 0x01, 0x04]
+      output:
+        data:
+          controlbyte: 4
+          high_brightness_mode: 1
+          hw_rev: 15
+          lastcolor_blue: 0
+          lastcolor_green: 255
+          lastcolor_offtime: 0
+          lastcolor_ontime: 255
+          lastcolor_red: 0
+          messages_received: 8
+          messages_send: 6
+          sound_duration: 16
+          sound_no: 1
+          sound_volume: 2
+          sw_rev: 41
+        errors: []
+        warnings: []
 
-# Downlink encoder encodes JSON object into a binary data downlink (optional)
+# Downlink encoder encodes JSON object into a binary data downlink
 downlinkEncoder:
   fileName: busylight.js
   examples:
-    - description: Turn green
+    - description: Turn green (json, 5 properties)
       input:
         data:
           red: 0
@@ -42,12 +106,43 @@ downlinkEncoder:
         errors: []
         fPort: 15
         warnings: []
+    - description: Turn green (json, 6 properties)
+      input:
+        data:
+          red: 0
+          blue: 0
+          green: 255
+          ontime: 255
+          offtime: 0
+          immediate_uplink: 1
+      output:
+        bytes: [0, 0, 255, 255, 0, 1]
+        errors: []
+        fPort: 15
+        warnings: []
+    - description: Turn green, revert and time unit (json)
+      input:
+        data:
+          red: 0
+          blue: 0
+          green: 255
+          ontime: 255
+          offtime: 0
+          immediate_uplink: 1
+          sound_duration: 20
+          revert_last_payload: 1
+          time_unit: 1
+      output:
+        bytes: [0, 0, 255, 255, 0, 00, 00, 20, 0x13]
+        errors: []
+        fPort: 15
+        warnings: []
 
 # Downlink decoder decodes the encoded downlink message (optional, must be symmetric with downlinkEncoder)
 downlinkDecoder:
   fileName: busylight.js
   examples:
-    - description: Turn green
+    - description: Turn green (5 bytes)
       input:
         fPort: 15
         bytes: [0, 0, 255, 255, 0]
@@ -58,5 +153,54 @@ downlinkDecoder:
           offtime: 0
           ontime: 255
           red: 0
+        errors: []
+        warnings: []
+    - description: Turn green (6 bytes)
+      input:
+        fPort: 15
+        bytes: [0, 0, 255, 255, 0, 1]
+      output:
+        data:
+          blue: 0
+          green: 255
+          offtime: 0
+          ontime: 255
+          red: 0
+          immediate_uplink: 1
+        errors: []
+        warnings: []
+    - description: Turn green and sound (no revert) (8 bytes)
+      input:
+        fPort: 15
+        bytes: [0, 0, 255, 255, 0, 1, 16, 20]
+      output:
+        data:
+          blue: 0
+          green: 255
+          offtime: 0
+          ontime: 255
+          red: 0
+          sound_duration: 20
+          sound_no: 1
+          sound_volume: 16
+        errors: []
+        warnings: []
+    - description: Turn green revert and time unit (9 bytes)
+      input:
+        fPort: 15
+        bytes: [0, 0, 255, 255, 0, 0, 0, 20, 0x13]
+      output:
+        data:
+          blue: 0
+          green: 255
+          immediate_uplink: true
+          offtime: 0
+          ontime: 255
+          red: 0
+          revert_last_payload: true
+          sound_duration: 20
+          sound_no: 0
+          sound_volume: 0
+          time_unit: 1
         errors: []
         warnings: []
