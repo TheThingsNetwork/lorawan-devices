@@ -7,6 +7,7 @@ endDevices:
   - t000662x-flux
   - t000662x-aura
   - t0007xxx-sparrow
+  - t0007128-sparrow
   - t00061xx-comfort
   - t00061xx-vivid
   - t0009125-comfort-v2
@@ -14,6 +15,7 @@ endDevices:
   - t0009397-vivid-v3
   - t0007377-pelican
   - t0006909-pelican
+  - t0006906-pelican
   - t0007367-pelican-ex
   - t0006923-edoctor
   - t0007405-ebeat

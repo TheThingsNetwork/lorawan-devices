@@ -1,30 +1,37 @@
 uplinkDecoder:
-  fileName: decoder_ble_tracker.js
+  fileName: decoder_pelican-ex.js
   examples:
-    - description: BLE Mode and Number of Devices Uplink
+    - description: Temperature and Battery Uplink
       input:
-        fPort: 100
-        bytes: [0x50, 0x85]
+        fPort: 10
+        bytes: [0x00, 0x67, 0x00, 0xE6, 0x00, 0xD3, 0x5A]
       output:
         data:
-          ble:
-            mode:
-              averaging_mode: 1
-              number_of_devices: 5
-          port: '100'
-          raw: '[50, 85]'
+          raw: '00 67 00 E6 00 D3 5A'
+          fPort: 10
+          temperature: '23.0'
+          rem_batt_capacity: 90
         errors: []
         warnings: []
 
 downlinkEncoder:
-  fileName: encoder_ble_tracker.js
+  fileName: encoder_pelican-ex.js
   examples:
-    - description: Battery Ticks Downlink
+    - description: Set Core Tick To 15 Minutes
       input:
         data:
-          ticks:
-            per_battery:
-              write: 5
+          periodic_tx_config:
+            seconds_per_core_tick:
+              write: 900
       output:
-        bytes: [161, 0, 5]
-        port: '100'
+        bytes: [160, 0, 0, 3, 132]
+        fPort: 100
+    - description: Read Core Tick
+      input:
+        data:
+          periodic_tx_config:
+            seconds_per_core_tick:
+              read: true
+      output:
+        bytes: [32]
+        fPort: 100

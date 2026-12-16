@@ -1,0 +1,79 @@
+name: SPARROW Enterprise Asset Tracker
+description: The TEKTELIC SPARROW is a compact indoor LoRaWAN® and BLE enterprise asset tracker. It locates assets and people indoors by reporting nearby BLE beacons, and can also act as a BLE beacon itself. It reports acceleration, MCU temperature and remaining battery life. SPARROW runs on a single AA LTC battery and operates as a LoRaWAN Class A device.
+
+# Firmware versions (at least one is mandatory)
+firmwareVersions:
+  - # Firmware version
+    version: '3.3.12'
+
+    # LoRaWAN Device Profiles per region
+    # Supported regions are EU863-870, US902-928, AU915-928, AS923, CN779-787, EU433, CN470-510, KR920-923, IN865-867, RU864-870
+    profiles:
+      EU863-870:
+        id: sparrow-pelican-868-profile
+        lorawanCertified: false
+        codec: sparrow-pelican-codec
+      US902-928:
+        id: sparrow-pelican-915-profile
+        lorawanCertified: false
+        codec: sparrow-pelican-codec
+      AU915-928:
+        id: sparrow-pelican-915-profile
+        lorawanCertified: false
+        codec: sparrow-pelican-codec
+      AS923:
+        id: sparrow-pelican-923-profile
+        lorawanCertified: false
+        codec: sparrow-pelican-codec
+      IN865-867:
+        id: sparrow-pelican-865-profile
+        lorawanCertified: false
+        codec: sparrow-pelican-codec
+      KR920-923:
+        id: sparrow-pelican-920-profile
+        lorawanCertified: false
+        codec: sparrow-pelican-codec
+
+# Sensors that this device features (optional)
+sensors:
+  - accelerometer
+  - temperature
+  - button
+  - battery
+
+# Dimensions in mm (optional)
+# Use width, height, length and/or diameter
+dimensions:
+  width: 65
+  length: 24.5
+  height: 26
+
+# Weight in grams (optional)
+weight: 45.8
+
+# Battery
+battery:
+  replaceable: true
+  type: 1 x AA LTC
+
+# Operating conditions (optional)
+operatingConditions:
+  # Temperature (Celsius)
+  temperature:
+    min: -40
+    max: 70
+  # Relative humidity (fraction of 1)
+  relativeHumidity:
+    min: 0.05
+    max: 0.95
+
+# IP rating (optional)
+ipCode: IP30
+
+# Product and data sheet URLs (optional)
+productURL: https://tektelic.com/products/sensors/sparrow-enterprise-asset-tracker/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTLIC-SPARROW-Spec-Sheet-_Apr-26.pdf
+
+# Photos
+photos:
+  main: sparrow.png
