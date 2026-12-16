@@ -29,6 +29,8 @@ endDevices:
   - t0007705-seal
   - t0006377-memo
   - t0006377-tempo
+  - t0009604-harmony
+  - t0009549-harmony-24vac
 profileIDs:
   '1':
     endDeviceID: 't0007xxx-sparrow'
