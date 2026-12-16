@@ -1,0 +1,38 @@
+uplinkDecoder:
+  fileName: decoder_breeze.js
+  examples:
+    - description: CO2, Temperature and Humidity Uplink
+      input:
+        fPort: 10
+        bytes: [0x0B, 0xE4, 0x02, 0xA4, 0x03, 0x67, 0x00, 0xE6, 0x04, 0x68, 0x50]
+      output:
+        data:
+          raw: '0B E4 02 A4 03 67 00 E6 04 68 50'
+          fPort: 10
+          co2_pressure_compensated: 676
+          temperature: '23.0'
+          relative_humidity: '40.0'
+        errors: []
+        warnings: []
+
+downlinkEncoder:
+  fileName: encoder_breeze.js
+  examples:
+    - description: Set Core Tick To 15 Minutes
+      input:
+        data:
+          periodic_tx_config:
+            seconds_per_core_tick:
+              write: 900
+      output:
+        bytes: [160, 0, 0, 3, 132]
+        fPort: 100
+    - description: Read Core Tick
+      input:
+        data:
+          periodic_tx_config:
+            seconds_per_core_tick:
+              read: true
+      output:
+        bytes: [32]
+        fPort: 100
