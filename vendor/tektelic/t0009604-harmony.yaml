@@ -33,10 +33,6 @@ firmwareVersions:
         id: harmony-920-profile
         lorawanCertified: false
         codec: harmony-codec
-      RU864-870:
-        id: harmony-864-profile
-        lorawanCertified: false
-        codec: harmony-codec
 
   - # Firmware version
     version: '1.0.1'
@@ -66,10 +62,6 @@ firmwareVersions:
         codec: harmony-codec
       KR920-923:
         id: harmony-920-profile
-        lorawanCertified: false
-        codec: harmony-codec
-      RU864-870:
-        id: harmony-864-profile
         lorawanCertified: false
         codec: harmony-codec
 

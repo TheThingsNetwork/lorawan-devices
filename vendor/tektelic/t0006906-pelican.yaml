@@ -38,8 +38,12 @@ firmwareVersions:
 sensors:
   - accelerometer
   - temperature
-  - button
   - battery
+
+# Additional radios that this device has (optional)
+# Valid values are: ble, nfc, wifi, cellular.
+additionalRadios:
+  - ble
 
 # Dimensions in mm (optional)
 # Use width, height, length and/or diameter
