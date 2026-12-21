@@ -1,0 +1,50 @@
+name: Catena® 5220 Modbus/Sensor Node
+description: The MCCI Catena® 5220 is a LoRaWAN® board for remote Modbus (RS485) applications, based on the Murata Type 1SJ module (STM32L072 MCU, SX1262 radio). It runs from a primary (non-rechargeable) battery on 3.3 V to 5 V, and has SHT4x temperature and humidity and LIS2DUXS12 accelerometer sensors, a Qwiic connector, and a 1x4 terminal for external sensors. It has no USB.
+
+hardwareVersions:
+  - version: 'A'
+    numeric: 1
+
+firmwareVersions:
+  - version: '1.0.0'
+    numeric: 1
+    hardwareVersions:
+      - 'A'
+    profiles:
+      EU863-870:
+        id: catena5220-profile
+        lorawanCertified: false
+        codec: codec-catena5220
+      US902-928:
+        id: catena5220-profile
+        lorawanCertified: false
+        codec: codec-catena5220
+      AU915-928:
+        id: catena5220-profile
+        lorawanCertified: false
+        codec: codec-catena5220
+      AS923:
+        id: catena5220-profile
+        lorawanCertified: false
+        codec: codec-catena5220
+      KR920-923:
+        id: catena5220-profile
+        lorawanCertified: false
+        codec: codec-catena5220
+      IN865-867:
+        id: catena5220-profile
+        lorawanCertified: false
+        codec: codec-catena5220
+
+sensors:
+  - battery
+  - temperature
+  - humidity
+  - accelerometer
+  - auxiliary
+
+battery:
+  type: Primary (non-rechargeable)
+
+photos:
+  main: catena5220.png
