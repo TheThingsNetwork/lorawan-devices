@@ -1,6 +1,8 @@
 endDevices:
   - t00059xx-clover
   - t00059xx-kiwi
+  - t0005982-clover
+  - t0005986-kiwi
   - t00067xx-tundra-sensor
   - t00073xx-tundra-sensor
   - t0007334-tundra
