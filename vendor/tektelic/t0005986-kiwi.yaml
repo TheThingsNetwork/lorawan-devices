@@ -73,7 +73,8 @@ operatingConditions:
 ipCode: IP67
 
 # Product and data sheet URLs (optional)
-productURL: https://knowledgehub.tektelic.com/clover-kiwi-ug
+productURL: https://tektelic.com/products/sensors/kiwi-iot-agriculture-sensor/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTELIC-KIWI-Spec-Sheet-Apr-26.pdf
 
 # Photos
 photos:
