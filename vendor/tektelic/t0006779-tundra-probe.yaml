@@ -73,7 +73,8 @@ operatingConditions:
 ipCode: IP67
 
 # Product and data sheet URLs (optional)
-productURL: https://knowledgehub.tektelic.com/tundra-user-guide
+productURL: https://tektelic.com/products/sensors/tundra-iot-cold-chain-monitoring-sensor/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTELIC-TUNDRA-Spec-Sheet_Sep-26.pdf
 
 # Photos
 photos:
