@@ -1,0 +1,135 @@
+# Uplink decoder decodes binary data uplink into a JSON object
+uplinkDecoder:
+  fileName: codec-model494x.js
+  examples:
+    - description: 'identity'
+      input:
+        { 'fPort': 1, 'bytes': [19, 78, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 18, 214, 135, 0, 42, 1, 0, 0, 0, 7, 0, 0, 9, 0, 26, 0, 1, 3, 3, 0, 0, 103, 97, 191, 44, 0, 2, 204, 1, 0, 0, 16, 146] }
+      output:
+        {
+          'data':
+            {
+              'message': 'identity',
+              'model': 4942,
+              'hwRev': 0,
+              'firmwareVersion': '0.1.0-pre1',
+              'protocolVersion': '0.0.0',
+              'mode': 'install',
+              'channelMask': 2,
+              'channels': ['light'],
+              'resetReason': 0,
+              'bootCount': 1234567,
+              'paramSetId': 42,
+              'bootloaderVersion': '1.0.0',
+              'lmicVersion': '7.0.0-pre9',
+              'platformVersion': '0.26.0-pre1',
+              'bspVersion': '3.3.0',
+              'buildId': '6761bf2c',
+              'sysEui': '0002cc0100001092',
+            },
+          'warnings': [],
+        }
+    - description: 'status, config, boot time'
+      input: { 'fPort': 2, 'bytes': [0, 7, 1, 44, 0, 0, 4, 210, 100, 0, 0] }
+      output:
+        {
+          'data':
+            {
+              'message': 'status',
+              'mode': 'config',
+              'flags': 0,
+              'bootCountLow': 7,
+              'paramSetId': 300,
+              'time': { 'seconds': 1234, 'scale': 'boot' },
+              'batteryMillivolts': 3700,
+              'i2cRecoveries': [0, 0],
+            },
+          'warnings': [],
+        }
+    - description: 'status, operate, GPS time, I2C recoveries'
+      input: { 'fPort': 2, 'bytes': [2, 7, 1, 44, 86, 17, 177, 0, 150, 6, 255] }
+      output:
+        {
+          'data':
+            {
+              'message': 'status',
+              'mode': 'operate',
+              'flags': 0,
+              'bootCountLow': 7,
+              'paramSetId': 300,
+              'time': { 'seconds': 1444000000, 'scale': 'gps' },
+              'batteryMillivolts': 4200,
+              'i2cRecoveries': [6, 255],
+            },
+          'warnings': [],
+        }
+    - description: 'events, light, initially off'
+      input: { 'fPort': 82, 'bytes': [86, 17, 177, 0, 144, 8, 127, 161] }
+      output:
+        {
+          'data':
+            {
+              'message': 'events',
+              'channel': 'light',
+              'initialState': false,
+              'baseTime': { 'seconds': 1444000000, 'scale': 'gps' },
+              'events':
+                [
+                  { 'seconds': 1, 'state': true, 'transition': true },
+                  { 'seconds': 1.5, 'state': false, 'transition': true },
+                  { 'seconds': 9.4375, 'state': false, 'transition': false },
+                  { 'seconds': 11.5, 'state': true, 'transition': true },
+                ],
+            },
+          'warnings': [],
+        }
+    - description: 'events, vibration, none, on'
+      input: { 'fPort': 81, 'bytes': [0, 0, 19, 136] }
+      output: { 'data': { 'message': 'events', 'channel': 'vibration', 'initialState': true, 'baseTime': { 'seconds': 5000, 'scale': 'boot' }, 'events': [] }, 'warnings': [] }
+    - description: 'samples, light'
+      input: { 'fPort': 65, 'bytes': [86, 17, 177, 0, 0, 120, 150, 197, 255] }
+      output:
+        {
+          'data':
+            {
+              'message': 'samples',
+              'channel': 'light',
+              'time': { 'seconds': 1444000000, 'scale': 'gps' },
+              'samples':
+                [
+                  { 'level': 0, 'relativeIlluminance': 0.002604 },
+                  { 'level': 120, 'relativeIlluminance': 85.33 },
+                  { 'level': 150, 'relativeIlluminance': 1148 },
+                  { 'level': 197, 'relativeIlluminance': 67380 },
+                  { 'level': 255, 'relativeIlluminance': null },
+                ],
+            },
+          'warnings': [],
+        }
+    - description: 'samples, vibration'
+      input: { 'fPort': 64, 'bytes': [0, 0, 0, 60, 216, 120, 51, 64, 254, 144] }
+      output:
+        {
+          'data':
+            {
+              'message': 'samples',
+              'channel': 'vibration',
+              'time': { 'seconds': 60, 'scale': 'boot' },
+              'samples':
+                [{ 'activePercent': 85.04, 'peakLevel': 120, 'peakMg': 2048 }, { 'activePercent': 20.08, 'peakLevel': 64, 'peakMg': 16 }, { 'activePercent': 100, 'peakLevel': 144, 'peakMg': 16380 }],
+            },
+          'warnings': [],
+        }
+    - description: 'samples, current'
+      input: { 'fPort': 66, 'bytes': [86, 17, 177, 100, 40, 160, 185] }
+      output:
+        {
+          'data':
+            {
+              'message': 'samples',
+              'channel': 'current',
+              'time': { 'seconds': 1444000100, 'scale': 'gps' },
+              'samples': [{ 'level': 40, 'irmsCounts': 32 }, { 'level': 160, 'irmsCounts': 1049000 }, { 'level': 185, 'irmsCounts': 9148000 }],
+            },
+          'warnings': [],
+        }

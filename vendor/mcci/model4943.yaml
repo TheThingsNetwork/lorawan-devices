@@ -1,0 +1,43 @@
+name: Model 4943 Industrial Current Event Monitor
+description: The MCCI Model 4943 Industrial Current Event Monitor is a LoRaWAN® event sensor in the Model 4940 family (Models 4940-4943), built on the Catena® 5230 board, which uses a Murata Type 1SJ module (STM32L072 MCU, SX1262 radio). It senses electric current.
+
+hardwareVersions:
+  - version: 'A'
+    numeric: 1
+
+firmwareVersions:
+  - version: '0.1.1'
+    numeric: 1
+    hardwareVersions:
+      - 'A'
+    profiles:
+      EU863-870:
+        id: model494x-profile
+        lorawanCertified: false
+        codec: codec-model494x
+      US902-928:
+        id: model494x-profile
+        lorawanCertified: false
+        codec: codec-model494x
+      AU915-928:
+        id: model494x-profile
+        lorawanCertified: false
+        codec: codec-model494x
+      AS923:
+        id: model494x-profile
+        lorawanCertified: false
+        codec: codec-model494x
+      KR920-923:
+        id: model494x-profile
+        lorawanCertified: false
+        codec: codec-model494x
+      IN865-867:
+        id: model494x-profile
+        lorawanCertified: false
+        codec: codec-model494x
+
+sensors:
+  - current
+
+photos:
+  main: model4943.png

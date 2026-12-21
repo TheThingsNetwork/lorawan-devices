@@ -1,0 +1,31 @@
+# Uplink decoder decodes binary data uplink into a JSON object
+uplinkDecoder:
+  fileName: codec-catena5220.js
+  examples:
+    - description: 'Format 0x51: vBat, boot, temperature/humidity'
+      input: { 'fPort': 1, 'bytes': [81, 7, 40, 0, 17, 25, 32, 159, 151] }
+      output: { 'data': { 'vBat': 2.5, 'boot': 17, 't': 25.125, 'rh': 62.34073395895323, 'tDewC': 17.41972264670249, 'tHeatIndexC': 77.57751449607079 } }
+    - description: 'Format 0x51: accelerometer (sflt16, g)'
+      input: { 'fPort': 1, 'bytes': [81, 8, 0, 0, 220, 0, 100, 0] }
+      output: { 'data': { 'accelX': 0, 'accelY': -0.5, 'accelZ': 1 } }
+    - description: 'Format 0x51: Modbus registers'
+      input: { 'fPort': 1, 'bytes': [81, 16, 0, 1, 0, 2, 18, 52] }
+      output: { 'data': { 'modbusReg0': 1, 'modbusReg1': 2, 'modbusReg2': 4660, 'modbusRegCount': 3 } }
+    - description: 'Port 3 reply: Uplink Interval 300 s'
+      input: { 'fPort': 3, 'bytes': [7, 0, 0, 0, 1, 44] }
+      output: { 'data': { 'Response': 'Success', 'ResponseType': 'Uplink Interval', 'UplinkInterval': 300 } }
+    - description: 'Port 3 reply: Set Uplink Interval, success'
+      input: { 'fPort': 3, 'bytes': [8, 0] }
+      output: { 'data': { 'Response': 'Success', 'ResponseType': 'Set Uplink Interval' } }
+    - description: 'Port 3 reply: Set Uplink Interval, invalid value'
+      input: { 'fPort': 3, 'bytes': [8, 2] }
+      output: { 'data': { 'Response': 'Invalid Value', 'ResponseType': 'Set Uplink Interval' } }
+    - description: 'Port 3 reply: unknown command'
+      input: { 'fPort': 3, 'bytes': [127, 3] }
+      output: { 'data': { 'Response': 'Unknown Command', 'ResponseType': 'Command 127' } }
+    - description: 'Port 3 reply: Modbus Config Set, success'
+      input: { 'fPort': 3, 'bytes': [9, 0] }
+      output: { 'data': { 'Response': 'Success', 'ResponseType': 'Modbus Config Set' } }
+    - description: 'Port 3 reply: Modbus Registers Read, Modbus error'
+      input: { 'fPort': 3, 'bytes': [12, 4] }
+      output: { 'data': { 'Response': 'Modbus Error', 'ResponseType': 'Modbus Registers Read' } }

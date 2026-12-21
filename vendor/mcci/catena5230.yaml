@@ -1,0 +1,51 @@
+name: Catena® 5230 Node
+description: The MCCI Catena® 5230 is a Feather-compatible LoRaWAN® sensor board based on the Murata Type 1SJ module (STM32L072 MCU, SX1262 radio). An on-board nPM1300 PMIC manages a rechargeable LiPo or Li-Ion battery, and USB provides DFU download, runtime data and charging. It has SHT4x temperature and humidity, LTR-329 ambient light and LIS2DUXS12 accelerometer sensors, a Qwiic connector, and a 1x4 terminal for external sensors.
+
+hardwareVersions:
+  - version: 'A'
+    numeric: 1
+
+firmwareVersions:
+  - version: '1.0.0'
+    numeric: 1
+    hardwareVersions:
+      - 'A'
+    profiles:
+      EU863-870:
+        id: catena5230-profile
+        lorawanCertified: false
+        codec: codec-catena5230
+      US902-928:
+        id: catena5230-profile
+        lorawanCertified: false
+        codec: codec-catena5230
+      AU915-928:
+        id: catena5230-profile
+        lorawanCertified: false
+        codec: codec-catena5230
+      AS923:
+        id: catena5230-profile
+        lorawanCertified: false
+        codec: codec-catena5230
+      KR920-923:
+        id: catena5230-profile
+        lorawanCertified: false
+        codec: codec-catena5230
+      IN865-867:
+        id: catena5230-profile
+        lorawanCertified: false
+        codec: codec-catena5230
+
+sensors:
+  - battery
+  - voltage
+  - temperature
+  - humidity
+  - light
+  - accelerometer
+
+battery:
+  type: Rechargeable LiPo or Li-Ion
+
+photos:
+  main: catena5230.png
