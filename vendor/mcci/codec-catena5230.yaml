@@ -1,0 +1,13 @@
+# Uplink decoder decodes binary data uplink into a JSON object
+uplinkDecoder:
+  fileName: codec-catena5230.js
+  examples:
+    - description: 'Format 0x50: vBat, boot, temperature/humidity, lux'
+      input: { 'fPort': 1, 'bytes': [80, 57, 40, 0, 17, 25, 32, 159, 151, 71, 158, 208] }
+      output: { 'data': { 'vBat': 2.5, 'boot': 17, 't': 25.125, 'rh': 62.34073395895323, 'tDewC': 17.41972264670249, 'tHeatIndexC': 77.57751449607079, 'lux': 414.8125 } }
+    - description: 'Format 0x50: vBat, vBus, vSys, boot'
+      input: { 'fPort': 1, 'bytes': [80, 15, 40, 0, 76, 0, 40, 0, 17] }
+      output: { 'data': { 'vBat': 2.5, 'vBus': 4.75, 'vSys': 2.5, 'boot': 17 } }
+    - description: 'Format 0x50: accelerometer (sflt16, g)'
+      input: { 'fPort': 1, 'bytes': [80, 64, 0, 0, 220, 0, 100, 0] }
+      output: { 'data': { 'accelX': 0, 'accelY': -0.5, 'accelZ': 1 } }
