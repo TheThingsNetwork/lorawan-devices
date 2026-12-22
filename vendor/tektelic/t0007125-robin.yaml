@@ -1,0 +1,85 @@
+name: ROBIN Outdoor Safety Button
+description: The TEKTELIC ROBIN is a rugged, IP67-rated LoRaWAN® and BLE panic button for outdoor use. When pressed, it sends an emergency alert with location details from nearby BLE beacons, and confirms with its buzzer and vibration motor. It also reports MCU temperature, acceleration and a magnetic Hall effect switch state. ROBIN runs on a single C-cell LTC battery with 15+ years of battery life in Tracker mode and operates as a LoRaWAN Class A device.
+
+# Firmware versions (at least one is mandatory)
+firmwareVersions:
+  - # Firmware version
+    version: '3.3.12'
+
+    # LoRaWAN Device Profiles per region
+    # Supported regions are EU863-870, US902-928, AU915-928, AS923, IN865-867, KR920-923
+    profiles:
+      EU863-870:
+        id: robin-finch-868-profile
+        lorawanCertified: false
+        codec: robin-finch-codec
+      US902-928:
+        id: robin-finch-915-profile
+        lorawanCertified: false
+        codec: robin-finch-codec
+      AU915-928:
+        id: robin-finch-915-profile
+        lorawanCertified: false
+        codec: robin-finch-codec
+      AS923:
+        id: robin-finch-923-profile
+        lorawanCertified: false
+        codec: robin-finch-codec
+      IN865-867:
+        id: robin-finch-865-profile
+        lorawanCertified: false
+        codec: robin-finch-codec
+      KR920-923:
+        id: robin-finch-920-profile
+        lorawanCertified: false
+        codec: robin-finch-codec
+
+# Sensors that this device features (optional)
+sensors:
+  - button
+  - accelerometer
+  - temperature
+  - hall effect
+  - battery
+
+# Additional radios that this device has (optional)
+# Valid values are: ble, nfc, wifi, cellular.
+additionalRadios:
+  - ble
+
+# Dimensions in mm (optional)
+# Use width, height, length and/or diameter
+dimensions:
+  width: 65
+  length: 43
+  height: 36
+
+# Weight in grams (optional)
+weight: 120
+
+# Battery
+battery:
+  replaceable: true
+  type: 1 x C-cell LTC
+
+# Operating conditions (optional)
+operatingConditions:
+  # Temperature (Celsius)
+  temperature:
+    min: -20
+    max: 85
+  # Relative humidity (fraction of 1)
+  relativeHumidity:
+    min: 0.05
+    max: 0.95
+
+# IP rating (optional)
+ipCode: IP67
+
+# Product and data sheet URLs (optional)
+productURL: https://tektelic.com/products/sensors/robin-outdoor-panic-button/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTELIC-ROBIN-Spec-Sheet_Apr-26.pdf
+
+# Photos
+photos:
+  main: robin.png

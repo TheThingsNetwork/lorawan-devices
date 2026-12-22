@@ -1,22 +1,34 @@
 endDevices:
   - t00059xx-clover
   - t00059xx-kiwi
+  - t0005982-clover
+  - t0005986-kiwi
   - t00067xx-tundra-sensor
   - t00073xx-tundra-sensor
+  - t0007334-tundra
+  - t0006779-tundra-probe
   - t0006129-orca
   - t000662x-flux
   - t000662x-aura
   - t0007xxx-sparrow
+  - t0007128-sparrow
   - t00061xx-comfort
   - t00061xx-vivid
+  - t0009125-comfort-v2
+  - t0009126-vivid-v2
+  - t0009397-vivid-v3
   - t0007377-pelican
   - t0006909-pelican
+  - t0006906-pelican
   - t0007367-pelican-ex
   - t0006923-edoctor
   - t0007405-ebeat
   - t0007127-robin
   - t0007392-finch
+  - t0007125-robin
+  - t0007127-finch
   - t00078xx-smart-room-sensor-co2
+  - t0007838-breeze
   - t00056xx-industrial-transceiver
   - t00055xx-industrial-transceiver
   - t00053xx-industrial-transceiver
@@ -26,9 +38,15 @@ endDevices:
   - t00048xx-smart-room-pir
   - t0007806-breeze-v
   - t0008375-stork
+  - t0008781-stork
   - t0007705-seal
+  - t0008768-seal
+  - t0008766-seal-ex
   - t0006377-memo
   - t0006377-tempo
+  - t0009604-harmony
+  - t0009549-harmony-24vac
+  - t0008534-chickadee
 profileIDs:
   '1':
     endDeviceID: 't0007xxx-sparrow'

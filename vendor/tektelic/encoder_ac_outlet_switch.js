@@ -994,6 +994,6 @@ function encodeDownlink(input) {
 
     return {
         'bytes': bytes,
-        'port': portNumber
+        'fPort': Number(portNumber)
     };
 }

@@ -1,0 +1,38 @@
+uplinkDecoder:
+  fileName: decoder_stork.js
+  examples:
+    - description: Temperature, Humidity and Battery Uplink
+      input:
+        fPort: 10
+        bytes: [0x03, 0x67, 0x00, 0xE6, 0x04, 0x68, 0x5A, 0x00, 0xD3, 0x5A]
+      output:
+        data:
+          raw: '03 67 00 E6 04 68 5A 00 D3 5A'
+          fPort: 10
+          temperature: '23.0'
+          relative_humidity: 45
+          battery_lifetime_pct: 90
+        errors: []
+        warnings: []
+
+downlinkEncoder:
+  fileName: encoder_stork.js
+  examples:
+    - description: Set Core Tick To 15 Minutes
+      input:
+        data:
+          periodic_tx_config:
+            seconds_per_core_tick:
+              write: 900
+      output:
+        bytes: [160, 0, 0, 3, 132]
+        fPort: 100
+    - description: Read Core Tick
+      input:
+        data:
+          periodic_tx_config:
+            seconds_per_core_tick:
+              read: true
+      output:
+        bytes: [32]
+        fPort: 100

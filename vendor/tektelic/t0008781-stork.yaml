@@ -1,0 +1,82 @@
+name: STORK Asset Tracker
+description: The TEKTELIC STORK is a rugged, IP67-rated LoRaWAN® asset tracker for indoor and outdoor use. It combines low-power GNSS for outdoor positioning with Wi-Fi and BLE scanning for indoor location, and reports acceleration, temperature, relative humidity and battery life. STORK runs on a single C-cell LTC battery, with an external DC power variant available, and operates as a LoRaWAN Class A device.
+
+# Firmware versions (at least one is mandatory)
+firmwareVersions:
+  - # Firmware version
+    version: '1.1.2'
+
+    # LoRaWAN Device Profiles per region
+    # Supported regions are EU863-870, US902-928, AU915-928, AS923, IN865-867, KR920-923
+    profiles:
+      EU863-870:
+        id: stork-868-profile
+        lorawanCertified: false
+        codec: stork-codec
+      US902-928:
+        id: stork-915-profile
+        lorawanCertified: false
+        codec: stork-codec
+      AU915-928:
+        id: stork-915-profile
+        lorawanCertified: false
+        codec: stork-codec
+      AS923:
+        id: stork-923-profile
+        lorawanCertified: false
+        codec: stork-codec
+      IN865-867:
+        id: stork-865-profile
+        lorawanCertified: false
+        codec: stork-codec
+      KR920-923:
+        id: stork-920-profile
+        lorawanCertified: false
+        codec: stork-codec
+
+# Sensors that this device features (optional)
+sensors:
+  - gps
+  - wifi ssid
+  - accelerometer
+  - temperature
+  - humidity
+  - magnetometer
+  - battery
+
+# Dimensions in mm (optional)
+# Use width, height, length and/or diameter
+dimensions:
+  width: 65
+  length: 43
+  height: 41
+
+# Weight in grams (optional)
+weight: 120
+
+# Battery
+battery:
+  replaceable: true
+  type: 1 x C-cell LTC
+
+# Operating conditions (optional)
+operatingConditions:
+  # Temperature (Celsius)
+  temperature:
+    min: -40
+    max: 70
+  # Relative humidity (fraction of 1)
+  relativeHumidity:
+    min: 0.05
+    max: 0.95
+
+# IP rating (optional)
+ipCode: IP67
+
+# Product and data sheet URLs (optional)
+productURL: https://tektelic.com/products/sensors/stork-asset-tracker/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTELIC-STORK-Spec-Sheet_27_Oct_26.pdf
+
+# Photos
+photos:
+  main: stork.png

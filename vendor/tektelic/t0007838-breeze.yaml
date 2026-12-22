@@ -1,0 +1,81 @@
+name: BREEZE CO2 Smart Room Sensor
+description: The TEKTELIC BREEZE is a LoRaWAN® indoor air quality sensor for commercial, educational and public indoor spaces. It monitors CO2 concentration, ambient temperature, relative humidity, ambient light and barometric air pressure, with barometric pressure compensation for CO2. BREEZE can be ordered with an optional 2.9" e-Ink Bluetooth® display for at-a-glance readings. It runs on 2 x AA batteries and operates as a LoRaWAN Class A device.
+
+# Firmware versions (at least one is mandatory)
+firmwareVersions:
+  - # Firmware version
+    version: '2.3.0'
+
+    # LoRaWAN Device Profiles per region
+    # Supported regions are EU863-870, US902-928, AU915-928, AS923, IN865-867, KR920-923
+    profiles:
+      EU863-870:
+        id: breeze-868-profile
+        lorawanCertified: true
+        codec: breeze-codec
+      US902-928:
+        id: breeze-915-profile
+        lorawanCertified: false
+        codec: breeze-codec
+      AU915-928:
+        id: breeze-915-profile
+        lorawanCertified: false
+        codec: breeze-codec
+      AS923:
+        id: breeze-923-profile
+        lorawanCertified: false
+        codec: breeze-codec
+      IN865-867:
+        id: breeze-865-profile
+        lorawanCertified: false
+        codec: breeze-codec
+      KR920-923:
+        id: breeze-920-profile
+        lorawanCertified: false
+        codec: breeze-codec
+
+# Sensors that this device features (optional)
+sensors:
+  - co2
+  - temperature
+  - humidity
+  - light
+  - barometer
+  - battery
+
+# Dimensions in mm (optional)
+# Use width, height, length and/or diameter
+dimensions:
+  width: 80
+  length: 80
+  height: 26
+
+# Weight in grams (optional)
+weight: 128
+
+# Battery
+battery:
+  replaceable: true
+  type: 2 x AA LTC
+
+# Operating conditions (optional)
+operatingConditions:
+  # Temperature (Celsius)
+  temperature:
+    min: 0
+    max: 60
+  # Relative humidity (fraction of 1)
+  relativeHumidity:
+    min: 0.05
+    max: 0.95
+
+# IP rating (optional)
+ipCode: IP30
+
+# Product and data sheet URLs (optional)
+productURL: https://tektelic.com/products/sensors/breeze-co2-smart-room-sensor/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTELIC_BREEZE_Specs-Sheet_Apr-26.pdf
+
+# Photos
+photos:
+  main: breeze.png

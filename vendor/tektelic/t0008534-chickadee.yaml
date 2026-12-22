@@ -1,0 +1,77 @@
+name: CHICKADEE Wearable Badge Tracker
+description: The TEKTELIC CHICKADEE is a compact, wearable LoRaWAN® badge tracker for indoor and outdoor tracking of personnel and assets. It locates using low-power GNSS, GNSS, Wi-Fi and Bluetooth® Low Energy scanning, and reports motion, MCU temperature and battery status. An easy-access SOS button raises an emergency alert. The rugged IP67 badge runs on a rechargeable battery with 6+ months of battery life and operates as a LoRaWAN Class A device.
+
+# Firmware versions (at least one is mandatory)
+firmwareVersions:
+  - # Firmware version
+    version: '1.0.4'
+
+    # LoRaWAN Device Profiles per region
+    # Supported regions are EU863-870, US902-928, AU915-928, AS923, IN865-867
+    profiles:
+      EU863-870:
+        id: chickadee-868-profile
+        lorawanCertified: false
+        codec: chickadee-codec
+      US902-928:
+        id: chickadee-915-profile
+        lorawanCertified: false
+        codec: chickadee-codec
+      AU915-928:
+        id: chickadee-915-profile
+        lorawanCertified: false
+        codec: chickadee-codec
+      AS923:
+        id: chickadee-923-profile
+        lorawanCertified: false
+        codec: chickadee-codec
+      IN865-867:
+        id: chickadee-865-profile
+        lorawanCertified: false
+        codec: chickadee-codec
+
+# Sensors that this device features (optional)
+sensors:
+  - gps
+  - wifi ssid
+  - accelerometer
+  - temperature
+  - battery
+  - button
+
+# Dimensions in mm (optional)
+# Use width, height, length and/or diameter
+dimensions:
+  width: 56
+  length: 95
+  height: 11
+
+# Weight in grams (optional)
+weight: 84
+
+# Battery
+battery:
+  replaceable: false
+  type: Lithium-ion polymer, rechargeable
+
+# Operating conditions (optional)
+operatingConditions:
+  # Temperature (Celsius)
+  temperature:
+    min: -10
+    max: 55
+  # Relative humidity (fraction of 1)
+  relativeHumidity:
+    min: 0.05
+    max: 0.95
+
+# IP rating (optional)
+ipCode: IP67
+
+# Product and data sheet URLs (optional)
+productURL: https://tektelic.com/products/sensors/chickadee-wearable-badge-tracker/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTELIC-CHICKADEE-Spec-Sheet-_Mar26.pdf
+
+# Photos
+photos:
+  main: chickadee.png

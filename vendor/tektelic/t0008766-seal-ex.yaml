@@ -1,0 +1,81 @@
+name: SEAL Ex Wearable ATEX Safety GPS Tracker
+description: The TEKTELIC SEAL Ex is the ATEX and IECEx Zone 1 certified version of the SEAL wearable LoRaWAN® GPS tracker, for personnel in hazardous areas. It combines GNSS positioning with BLE, and adds fall detection, an emergency button, man-down alerts and a buzzer. SEAL Ex reports location, acceleration, barometric pressure, temperature and battery life, runs on two AA batteries and operates as a LoRaWAN Class A device.
+
+# Firmware versions (at least one is mandatory)
+firmwareVersions:
+  - # Firmware version
+    version: '1.5.10'
+
+    # LoRaWAN Device Profiles per region
+    # Supported regions are EU863-870, US902-928, AU915-928, AS923, IN865-867, KR920-923
+    profiles:
+      EU863-870:
+        id: seal-868-profile
+        lorawanCertified: false
+        codec: seal-codec
+      US902-928:
+        id: seal-915-profile
+        lorawanCertified: false
+        codec: seal-codec
+      AU915-928:
+        id: seal-915-profile
+        lorawanCertified: false
+        codec: seal-codec
+      AS923:
+        id: seal-923-profile
+        lorawanCertified: false
+        codec: seal-codec
+      IN865-867:
+        id: seal-865-profile
+        lorawanCertified: false
+        codec: seal-codec
+      KR920-923:
+        id: seal-920-profile
+        lorawanCertified: false
+        codec: seal-codec
+
+# Sensors that this device features (optional)
+sensors:
+  - gps
+  - accelerometer
+  - barometer
+  - temperature
+  - button
+  - battery
+
+# Dimensions in mm (optional)
+# Use width, height, length and/or diameter
+dimensions:
+  width: 104
+  length: 70
+  height: 33.8
+
+# Weight in grams (optional)
+weight: 130
+
+# Battery
+battery:
+  replaceable: true
+  type: 2 x AA Energizer L91
+
+# Operating conditions (optional)
+operatingConditions:
+  # Temperature (Celsius)
+  temperature:
+    min: -20
+    max: 52
+  # Relative humidity (fraction of 1)
+  relativeHumidity:
+    min: 0.05
+    max: 0.95
+
+# IP rating (optional)
+ipCode: IP67
+
+# Product and data sheet URLs (optional)
+productURL: https://tektelic.com/products/sensors/seal-ex-wearable-atex-safety-gps-tracker/
+dataSheetURL: https://tektelic.com/wp-content/uploads/SEAL-Ex_Werable-GPS-Tracker_Spec-Sheet-Nov-26.pdf
+
+# Photos
+photos:
+  main: seal-ex.png

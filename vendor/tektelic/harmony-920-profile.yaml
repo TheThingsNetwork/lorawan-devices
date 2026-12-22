@@ -1,0 +1,8 @@
+supportsClassB: false
+supportsClassC: true
+classCTimeout: 8
+macVersion: 1.0.4
+regionalParametersVersion: RP002-1.0.3
+supportsJoin: true
+maxEIRP: 14
+supports32bitFCnt: true

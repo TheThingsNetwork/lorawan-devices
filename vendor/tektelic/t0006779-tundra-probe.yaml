@@ -1,0 +1,81 @@
+name: TUNDRA Probe (Wall-Mount)
+description: The TEKTELIC TUNDRA Probe is an IP67-rated LoRaWAN® sensor for cold chain monitoring. It measures ambient temperature and relative humidity, and has a 1.5 m external probe (analog temperature or digital reed switch) that can be placed inside a fridge, freezer or cold room while the sensor stays outside. It also reports acceleration, a magnetic switch and battery status, runs on a single C-cell LTC battery for up to 15 years and comes with a wall-mount bracket.
+
+# Firmware versions (at least one is mandatory)
+firmwareVersions:
+  - # Firmware version
+    version: '3.1.1'
+
+    # LoRaWAN Device Profiles per region
+    # Supported regions are EU863-870, US902-928, AU915-928, AS923, IN865-867, KR920-923
+    profiles:
+      EU863-870:
+        id: tundra-868-profile
+        lorawanCertified: false
+        codec: tundra-codec
+      US902-928:
+        id: tundra-915-profile
+        lorawanCertified: false
+        codec: tundra-codec
+      AU915-928:
+        id: tundra-915-profile
+        lorawanCertified: false
+        codec: tundra-codec
+      AS923:
+        id: tundra-923-profile
+        lorawanCertified: false
+        codec: tundra-codec
+      IN865-867:
+        id: tundra-865-profile
+        lorawanCertified: false
+        codec: tundra-codec
+      KR920-923:
+        id: tundra-920-profile
+        lorawanCertified: false
+        codec: tundra-codec
+
+# Sensors that this device features (optional)
+sensors:
+  - temperature
+  - humidity
+  - accelerometer
+  - magnetometer
+  - reed switch
+  - battery
+
+# Dimensions in mm (optional)
+# Use width, height, length and/or diameter
+dimensions:
+  width: 65
+  length: 45
+  height: 41
+
+# Weight in grams (optional)
+weight: 120
+
+# Battery
+battery:
+  replaceable: true
+  type: 1 x C-cell LTC
+
+# Operating conditions (optional)
+operatingConditions:
+  # Temperature (Celsius)
+  temperature:
+    min: -40
+    max: 70
+  # Relative humidity (fraction of 1)
+  relativeHumidity:
+    min: 0.05
+    max: 0.95
+
+# IP rating (optional)
+ipCode: IP67
+
+# Product and data sheet URLs (optional)
+productURL: https://tektelic.com/products/sensors/tundra-iot-cold-chain-monitoring-sensor/
+dataSheetURL: https://tektelic.com/wp-content/uploads/TEKTELIC-TUNDRA-Spec-Sheet_Sep-26.pdf
+
+# Photos
+photos:
+  main: tundra-sensor.png

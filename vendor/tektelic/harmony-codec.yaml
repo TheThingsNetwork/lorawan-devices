@@ -1,0 +1,39 @@
+uplinkDecoder:
+  fileName: decoder_harmony.js
+  examples:
+    - description: Periodic Environmental Uplink
+      input:
+        fPort: 10
+        bytes: [0x03, 0x67, 0x2C, 0x04, 0x68, 0x50, 0x0B, 0xE4, 0x02, 0x58]
+      output:
+        data:
+          raw: '03 67 2C 04 68 50 0B E4 02 58'
+          fPort: 10
+          periodic_uplink:
+            ambient_temperature: 22
+            relative_humidity: 80
+            CO2_concentration: 600
+        errors: []
+        warnings: []
+
+downlinkEncoder:
+  fileName: encoder_harmony.js
+  examples:
+    - description: Set Core Tick To 15 Minutes
+      input:
+        data:
+          periodic_tx_config:
+            minutes_per_core_tick:
+              write: 15
+      output:
+        bytes: [160, 0, 15]
+        fPort: 100
+    - description: Read Core Tick
+      input:
+        data:
+          periodic_tx_config:
+            minutes_per_core_tick:
+              read: true
+      output:
+        bytes: [32]
+        fPort: 100

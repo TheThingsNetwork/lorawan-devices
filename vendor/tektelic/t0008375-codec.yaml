@@ -1,5 +1,5 @@
 uplinkDecoder:
-  fileName: decoder_stork.js
+  fileName: decoder_stork-legacy.js
   examples:
     - description: Transducer Data Uplink
       input:
@@ -15,7 +15,7 @@ uplinkDecoder:
         warnings: []
 
 downlinkEncoder:
-  fileName: encoder_stork.js
+  fileName: encoder_stork-legacy.js
   examples:
     - description: Core Ticks Configuration Downlink
       input:
