@@ -1,0 +1,49 @@
+uplinkDecoder:
+  fileName: rs485-ln.js
+  examples:
+    - description: Interrupt-triggered uplink with RS485 data
+      input:
+        fPort: 2
+        bytes: [0x81, 0x00, 0x01, 0x2C]
+      output:
+        data:
+          EXTI_Trigger: 'TRUE'
+          Payver: 1
+          Node_type: 'RS485-LN'
+
+    - description: Uplink header only
+      input:
+        fPort: 2
+        bytes: [0x01]
+      output:
+        data:
+          EXTI_Trigger: 'FALSE'
+          Payver: 1
+          Node_type: 'RS485-LN'
+
+    - description: Device information
+      input:
+        fPort: 5
+        bytes: [0x01, 0x00, 0x01, 0x42, 0x00, 0x01, 0x2C]
+      output:
+        data:
+          FREQUENCY_BAND: 'EU868'
+          SUB_BAND: 0
+          FIRMWARE_VERSION: '1.4.2'
+          TDC_sec: 300
+
+    - description: Invalid payload length
+      input:
+        fPort: 5
+        bytes: [0x01, 0x00, 0x01, 0x42, 0x00, 0x01]
+      output:
+        errors:
+          - 'Invalid Payload Length: 6'
+
+    - description: Unsupported fPort
+      input:
+        fPort: 42
+        bytes: [0x01]
+      output:
+        errors:
+          - 'Unsupported fPort: 42'
