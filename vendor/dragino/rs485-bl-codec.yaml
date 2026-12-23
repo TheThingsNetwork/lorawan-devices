@@ -1,0 +1,51 @@
+uplinkDecoder:
+  fileName: rs485-bl.js
+  examples:
+    - description: Uplink header
+      input:
+        fPort: 2
+        bytes: [0x8B, 0x88, 0x01, 0x02, 0x03, 0x04]
+      output:
+        data:
+          Node_type: 'RS485-BL'
+          EXTI_Trigger: 'TRUE'
+          BatV: 2.952
+          Payver: 1
+
+    - description: Uplink header only
+      input:
+        fPort: 2
+        bytes: [0x0B, 0x88, 0x01]
+      output:
+        data:
+          Node_type: 'RS485-BL'
+          EXTI_Trigger: 'FALSE'
+          BatV: 2.952
+          Payver: 1
+
+    - description: Device information
+      input:
+        fPort: 5
+        bytes: [0x01, 0x00, 0x01, 0x02, 0x00, 0x01, 0x2C]
+      output:
+        data:
+          FREQUENCY_BAND: 'EU868'
+          SUB_BAND: 0
+          FIRMWARE_VERSION: '1.0.2'
+          TDC_sec: 300
+
+    - description: Invalid payload length
+      input:
+        fPort: 2
+        bytes: [0x8B, 0x88]
+      output:
+        errors:
+          - 'Invalid Payload Length: 2'
+
+    - description: Unsupported fPort
+      input:
+        fPort: 42
+        bytes: [0x8B, 0x88, 0x01]
+      output:
+        errors:
+          - 'Unsupported fPort: 42'
