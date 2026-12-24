@@ -1,17 +1,49 @@
 uplinkDecoder:
   fileName: laq4.js
   examples:
-    - description: Air Quality Sensor
+    - description: Air quality measurement (CO2 mode)
       input:
         fPort: 2
         bytes: [0x0D, 0x07, 0x05, 0x00, 0x12, 0x02, 0x0B, 0x00, 0xFB, 0x01, 0xB3]
       output:
-        data: { 'Alarm_status': 'TRUE', 'Bat_V': 3.335, 'CO2_ppm': 523, 'Hum_SHT': 43.5, 'TVOC_ppb': 18, 'TempC_SHT': 25.1, 'Work_mode': 'CO2' }
+        data:
+          Node_type: 'LAQ4'
+          Bat_V: 3.335
+          Work_mode: 'CO2'
+          Alarm_status: 'TRUE'
+          TVOC_ppb: 18
+          CO2_ppm: 523
+          TempC_SHT: 25.1
+          Hum_SHT: 43.5
 
-    - description: Unknown FPort
+    - description: Alarm settings reply
+      input:
+        fPort: 2
+        bytes: [0x0D, 0x07, 0x7C, 0xFB, 0x1E, 0x28, 0x46, 0x01, 0xF4, 0x03, 0xE8]
+      output:
+        data:
+          Node_type: 'LAQ4'
+          Bat_V: 3.335
+          Work_mode: 'ALARM'
+          SHTEMPMIN: -5
+          SHTEMPMAX: 30
+          SHTHUMMIN: 40
+          SHTHUMMAX: 70
+          CO2MIN: 500
+          CO2MAX: 1000
+
+    - description: Invalid payload length
+      input:
+        fPort: 2
+        bytes: [0x0D, 0x07, 0x05, 0x00, 0x12, 0x02, 0x0B, 0x00, 0xFB, 0x01]
+      output:
+        errors:
+          - 'Invalid Payload Length: 10'
+
+    - description: Unsupported fPort
       input:
         fPort: 42
         bytes: [0x0D, 0x07, 0x05, 0x00, 0x12, 0x02, 0x0B, 0x00, 0xFB, 0x01, 0xB3]
       output:
         errors:
-          - unknown FPort
+          - 'Unsupported fPort: 42'
