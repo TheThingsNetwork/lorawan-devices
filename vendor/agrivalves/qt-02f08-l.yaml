@@ -1,0 +1,71 @@
+name: 'Solar Smart Irrigation Valve'
+description: 'Solar-powered LoRaWAN irrigation valve for agricultural irrigation. Quarter-turn actuator for 1–4 inch pipes, IP67, up to 10 bar working pressure.'
+hardwareVersions:
+  - version: '1.0'
+    numeric: 1
+firmwareVersions:
+  - version: '1.0'
+    numeric: 1
+    hardwareVersions:
+      - '1.0'
+    profiles:
+      EU863-870:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      US902-928:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      AU915-928:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      IN865-867:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      EU433:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      AS923:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      AS923-2:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      AS923-3:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      RU864-870:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      CN470-510:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+      KR920-923:
+        id: qt-02f08-l-profile
+        lorawanCertified: false
+        codec: qt-02f08-l-codec
+dimensions:
+  width: 270
+  length: 270
+  height: 134
+weight: 2000
+battery:
+  replaceable: true
+  type: 'Rechargeable lithium battery, 4 V, 2000 mAh'
+operatingConditions:
+  temperature:
+    min: -40
+    max: 85
+ipCode: IP67
+photos:
+  main: qt-02f08-l.png
+productURL: https://smartirrigationvalves.com/smart-irrigation-ball-valves/

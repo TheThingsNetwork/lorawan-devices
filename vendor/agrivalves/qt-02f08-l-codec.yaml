@@ -1,0 +1,28 @@
+uplinkDecoder:
+  fileName: qt-02f08-l.js
+  examples:
+    - description: 'B3 periodic status (synthetic test vector)'
+      input:
+        fPort: 1
+        bytes: [0xFE, 0xFB, 0x00, 0x14, 0xB3, 0x00, 0x00, 0x00, 0x2A, 0x01, 0x64, 0x00, 0x00, 0x2D, 0x00, 0x00, 0x03, 0xE8, 0xC0, 0x01, 0x00, 0xFA, 0x07, 0x35, 0x76, 0x8E]
+      output:
+        data:
+          cmd: B3
+          missionNumber: 42
+          taskType: 1
+          anglePercent: 100
+          directionBit: 0
+          irrigationMethod: 0
+          durationMinutes: 45
+          flowRaw: 1000
+          flowLiters: 84.53085376162299
+          charging: fast
+          fault:
+            insufficientFlow: true
+            valveStall: false
+          pressureRaw: 250
+          pressurePa: 25000
+          uplinkTimeRaw: 1845
+          uplinkTime: 18:45
+        warnings: []
+        errors: []

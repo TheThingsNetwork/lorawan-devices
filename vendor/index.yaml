@@ -2234,3 +2234,8 @@ vendors:
     logo: logo.png
     social:
       linkedin: https://www.linkedin.com/company/itouch-smart-tech/
+  - id: agrivalves
+    name: AgriValves
+    vendorID: 0
+    website: https://smartirrigationvalves.com/
+    email: sales@smartirrigationvalves.com
