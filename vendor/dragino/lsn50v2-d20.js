@@ -18,7 +18,7 @@ function decodeUplink(input) {
         decode.BatV = ((bytes[0] << 8) | bytes[1]) / 1000; // V
         decode.ALARM_status = bytes[6] & 0x01 ? 'TRUE' : 'FALSE';
 
-        if (bytes[2] == 0xff && bytes[3] == 0xff) decode.Temp_Red = 'NULL';
+        if (bytes[2] == 0x7f && bytes[3] == 0xff) decode.Temp_Red = 'NULL';
         else decode.Temp_Red = parseFloat(((((bytes[2] << 24) >> 16) | bytes[3]) / 10).toFixed(1)); // °C
       } else if (mode == 31) {
         decode.Work_mode = 'ALARM';
