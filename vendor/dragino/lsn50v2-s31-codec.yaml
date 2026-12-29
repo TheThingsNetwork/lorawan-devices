@@ -1,24 +1,85 @@
 uplinkDecoder:
   fileName: lsn50v2-s31.js
   examples:
-    - description: Moisture & EC Sensor
+    - description: 1.7.4, normal uplink (manual example)
       input:
         fPort: 2
-        bytes: [0x0B, 0x54, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFC, 0x02, 0x05]
+        bytes: [0x0C, 0xF7, 0x00, 0x00, 0x01, 0x09, 0x00, 0x01, 0x0C, 0x01, 0x97]
       output:
-        data: { 'ADC_CH0V': 0, 'BatV': 2.9, 'Digital_IStatus': 'L', 'Door_status': 'OPEN', 'EXTI_Trigger': 'FALSE', 'Hum_SHT': 51.7, 'TempC1': 0, 'TempC_SHT': 25.2, 'Work_mode': 'IIC' }
+        data:
+          Node_type: 'LSN50-S31'
+          BatV: 3.319
+          ALARM_status: 'FALSE'
+          Work_mode: 'IIC'
+          TempC_SHT: 26.8
+          Hum_SHT: 40.7
       normalizedOutput:
         data:
           - air:
-              temperature: 25.2
-              relativeHumidity: 51.7
-            action:
-              contactState: 'open'
-            battery: 2.9
-    - description: Unknown FPort
+              temperature: 26.8
+              relativeHumidity: 40.7
+            battery: 3.319
+
+    - description: 1.7.4, confirmed alarm uplink (manual example)
+      input:
+        fPort: 2
+        bytes: [0x0C, 0xEC, 0x00, 0x00, 0x00, 0xFC, 0x01, 0x01, 0x24, 0x03, 0xBC]
+      output:
+        data:
+          Node_type: 'LSN50-S31'
+          BatV: 3.308
+          ALARM_status: 'TRUE'
+          Work_mode: 'IIC'
+          TempC_SHT: 29.2
+          Hum_SHT: 95.6
+      normalizedOutput:
+        data:
+          - air:
+              temperature: 29.2
+              relativeHumidity: 95.6
+            battery: 3.308
+
+    - description: 1.7.4, alarm settings reply
+      input:
+        fPort: 2
+        bytes: [0x0B, 0x54, 0x00, 0x00, 0x00, 0x00, 0x7C, 0xF6, 0x28, 0x00, 0x32]
+      output:
+        data:
+          Node_type: 'LSN50-S31'
+          Work_mode: 'ALARM'
+          SHTEMP_MIN: -10
+          SHTEMP_MAX: 40
+          SHHUM_MIN: 0
+          SHHUM_MAX: 50
+
+    - description: Unknown mode
+      input:
+        fPort: 2
+        bytes: [0x0B, 0x54, 0x00, 0xFA, 0x00, 0x00, 0x1C, 0x01, 0x36, 0x00, 0xC8]
+      output:
+        errors:
+          - unknown data frame
+
+    - description: Invalid payload length
+      input:
+        fPort: 2
+        bytes: [0x0B, 0x54, 0x00, 0xFA, 0x00, 0x00, 0x00, 0x7F, 0xFF, 0x7F]
+      output:
+        errors:
+          - 'Invalid Payload Length: 10'
+
+    - description: 1.7.4, 12-byte payload rejected
+      input:
+        fPort: 2
+        bytes: [0x0C, 0xF7, 0x00, 0x00, 0x01, 0x09, 0x00, 0x01, 0x0C, 0x01, 0x97, 0x00]
+      output:
+        errors:
+          - 'Invalid Payload Length: 12'
+
+    - description: Unsupported fPort
       input:
         fPort: 42
         bytes: [0x0B, 0x54, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFC, 0x02, 0x05]
       output:
         errors:
-          - unknown FPort
+          - 'Unsupported fPort: 42'
