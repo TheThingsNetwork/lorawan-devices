@@ -1,0 +1,57 @@
+uplinkDecoder:
+  fileName: lsn50v2-s31-180.js
+  examples:
+    - description: 1.8.0, alarm settings
+      input:
+        fPort: 2
+        bytes: [0x0B, 0x54, 0x00, 0x00, 0x00, 0x00, 0x7C, 0xF6, 0x28, 0x00, 0x32]
+      output:
+        data:
+          Node_type: 'LSN50-S31'
+          SHTEMP_MIN: -10
+          SHTEMP_MAX: 40
+          SHHUM_MIN: 0
+          SHHUM_MAX: 50
+
+    - description: 1.8.0, device information
+      input:
+        fPort: 5
+        bytes: [0x01, 0x00, 0x01, 0x80, 0x00, 0x0E, 0x10]
+      output:
+        data:
+          FIRMWARE_VERSION: '1.8.0'
+          FREQUENCY_BAND: 'EU868'
+          SUB_BAND: 0
+          TDC_sec: 3600
+
+    - description: 1.8.0, unknown mode
+      input:
+        fPort: 2
+        bytes: [0x0B, 0x54, 0x00, 0x00, 0x00, 0x00, 0x1C, 0x01, 0x36, 0x00, 0xC8]
+      output:
+        errors:
+          - unknown data frame
+
+    - description: 1.8.0, invalid payload length
+      input:
+        fPort: 2
+        bytes: [0x0B, 0x54, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x36, 0x00]
+      output:
+        errors:
+          - 'Invalid Payload Length: 10'
+
+    - description: 1.8.0, invalid datalog length
+      input:
+        fPort: 3
+        bytes: [0x0B, 0x54, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x36, 0x00]
+      output:
+        errors:
+          - 'Invalid Payload Length: 10'
+
+    - description: 1.8.0, unsupported fPort
+      input:
+        fPort: 42
+        bytes: [0x0B, 0x54, 0x00, 0x00, 0x00, 0x00, 0x7C, 0xF6, 0x28, 0x00, 0x32]
+      output:
+        errors:
+          - 'Unsupported fPort: 42'

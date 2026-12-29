@@ -1,13 +1,66 @@
 uplinkDecoder:
   fileName: lwl03a.js
   examples:
-    - description: Distance Detection
+    - description: Normal uplink
       input:
         fPort: 2
         bytes: [0x01, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x0A, 0x63, 0x5C, 0xD2, 0xF2]
       output:
-        data: { 'TDC': 'NO', 'ALARM': 'FALSE', 'WATER_LEAK_STATUS': 'LEAK', 'WATER_LEAK_TIMES': 10, 'LAST_WATER_LEAK_DURATION': 10, 'TIME': '2022-10-29 07:14:58' }
-      normalizedOutput:
         data:
-          - water:
-              leak: true
+          Node_type: 'LWL03A'
+          TDC_flag: 'NO'
+          ALARM: 'FALSE'
+          WATER_LEAK_STATUS: 'LEAK'
+          WATER_LEAK_TIMES: 10
+          LAST_WATER_LEAK_DURATION: 10
+          TIME: '2022-10-29 07:14:58'
+
+    - description: Datalog
+      input:
+        fPort: 3
+        bytes: [0x01, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x0A, 0x63, 0x5C, 0xD2, 0xF2]
+      output:
+        data:
+          Node_type: 'LWL03A'
+          DATALOG: '[FALSE,LEAK,10,10,2022-10-29 07:14:58],'
+
+    - description: Alarm settings
+      input:
+        fPort: 4
+        bytes: [0x00, 0x00, 0x3C, 0x01, 0x01, 0x00, 0x05, 0x1E]
+      output:
+        data:
+          Node_type: 'LWL03A'
+          TDC: 60
+          DISALARM: 1
+          KEEP_STATUS: 1
+          KEEP_TIME: 5
+          LEAK_ALARM_TIME: 30
+
+    - description: Device information
+      input:
+        fPort: 5
+        bytes: [0x14, 0x01, 0x00, 0x01, 0x00, 0x0F, 0xA2]
+      output:
+        data:
+          SENSOR_MODEL: 'LWL03A'
+          FREQUENCY_BAND: 'EU868'
+          SUB_BAND: 0
+          FIRMWARE_VERSION: '1.0.0'
+          BAT: 4.002
+
+    - description: Invalid payload length
+      input:
+        fPort: 2
+        bytes: [0x01, 0x00, 0x00, 0x0A, 0x00]
+      output:
+        errors:
+          - 'Invalid Payload Length: 5'
+
+    - description: Unsupported fPort
+      input:
+        fPort: 42
+        bytes: [0x01, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x0A, 0x63, 0x5C, 0xD2, 0xF2]
+      output:
+        errors:
+          - 'Unsupported fPort: 42'

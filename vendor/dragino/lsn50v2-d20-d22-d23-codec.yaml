@@ -4,7 +4,7 @@ uplinkDecoder:
     - description: D20, one Red probe
       input:
         fPort: 2
-        bytes: [0x0B, 0x54, 0x00, 0xFA, 0x00, 0x00, 0x0C, 0xFF, 0xFF, 0xFF, 0xFF]
+        bytes: [0x0B, 0x54, 0x00, 0xFA, 0x00, 0x00, 0x0C, 0x7F, 0xFF, 0x7F, 0xFF]
       output:
         data:
           Work_mode: 'DS18B20'
@@ -16,7 +16,7 @@ uplinkDecoder:
     - description: D22, White and Red probes
       input:
         fPort: 2
-        bytes: [0x0B, 0x54, 0x00, 0xEA, 0x00, 0x00, 0x0D, 0x01, 0x36, 0xFF, 0xFF]
+        bytes: [0x0B, 0x54, 0x00, 0xEA, 0x00, 0x00, 0x0D, 0x01, 0x36, 0x7F, 0xFF]
       output:
         data:
           Work_mode: 'DS18B20'
@@ -39,6 +39,32 @@ uplinkDecoder:
           Temp_White: 23.4
           Temp_Red: 31
           Temp_Black: 20
+
+    - description: D23, Black probe at -0.1
+      input:
+        fPort: 2
+        bytes: [0x0B, 0x54, 0x00, 0xEA, 0x00, 0x00, 0x0C, 0x01, 0x36, 0xFF, 0xFF]
+      output:
+        data:
+          Work_mode: 'DS18B20'
+          Node_type: 'LSN50v2-D23'
+          BatV: 2.9
+          ALARM_status: 'FALSE'
+          Temp_White: 23.4
+          Temp_Red: 31
+          Temp_Black: -0.1
+
+    - description: D20, Red probe at -0.1
+      input:
+        fPort: 2
+        bytes: [0x0B, 0x54, 0xFF, 0xFF, 0x00, 0x00, 0x0C, 0x7F, 0xFF, 0x7F, 0xFF]
+      output:
+        data:
+          Work_mode: 'DS18B20'
+          Node_type: 'LSN50v2-D20'
+          BatV: 2.9
+          ALARM_status: 'FALSE'
+          Temp_Red: -0.1
 
     - description: Alarm thresholds
       input:
@@ -65,7 +91,7 @@ uplinkDecoder:
     - description: Unsupported fPort
       input:
         fPort: 42
-        bytes: [0x0B, 0x54, 0x00, 0xFA, 0x00, 0x00, 0x0C, 0xFF, 0xFF, 0xFF, 0xFF]
+        bytes: [0x0B, 0x54, 0x00, 0xFA, 0x00, 0x00, 0x0C, 0x7F, 0xFF, 0x7F, 0xFF]
       output:
         errors:
           - 'Unsupported fPort: 42'
