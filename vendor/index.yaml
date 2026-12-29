@@ -2234,3 +2234,14 @@ vendors:
     logo: logo.png
     social:
       linkedin: https://www.linkedin.com/company/itouch-smart-tech/
+
+  - id: weatherxm
+    name: WeatherXM
+    description: WeatherXM builds open, sovereign LoRaWAN weather stations (H2 / WS2001) and global weather intelligence infrastructure.
+    website: https://weatherxm.com
+    email: support@weatherxm.com
+    logo: logo.svg
+    social:
+      github: WeatherXM
+      linkedin: https://www.linkedin.com/company/weatherxm/
+      twitter: WeatherXM

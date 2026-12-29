@@ -1,0 +1,64 @@
+uplinkDecoder:
+  fileName: ws2001-codec.js
+  examples:
+    - description: Open Edition V5.1+ 20-byte weather uplink on FPort 99
+      input:
+        fPort: 99
+        bytes: [113, 14, 235, 0, 24, 31, 52, 0, 124, 0, 48, 0, 56, 21, 148, 39, 18, 120, 150, 140]
+      output:
+        data:
+          frame: weather
+          humidity: 56
+          wind_direction: 270
+          temperature: 23.5
+          battery_low: false
+          uv_index: 3
+          wind_speed: 3.1
+          wind_gust: 5.2
+          rain_accumulated: 12.4
+          rain_rate: 4.8
+          lux: 54320
+          pressure: 1013.2
+          wind_direction_sigma: 18
+          wind_direction_range_start: 240
+          wind_direction_range_end: 300
+          wind_direction_range_width: 60
+          wind_gust_direction: 280
+    - description: Open Edition V4.10 16-byte weather uplink on FPort 99
+      input:
+        fPort: 99
+        bytes: [113, 14, 235, 0, 24, 31, 52, 0, 124, 0, 48, 0, 56, 21, 148, 39]
+      output:
+        data:
+          frame: weather
+          humidity: 56
+          wind_direction: 270
+          temperature: 23.5
+          battery_low: false
+          uv_index: 3
+          wind_speed: 3.1
+          wind_gust: 5.2
+          rain_accumulated: 12.4
+          rain_rate: 4.8
+          lux: 54320
+          pressure: 1013.2
+    - description: Power-on boot frame (0xF2) on FPort 99
+      input:
+        fPort: 99
+        bytes: [242, 81, 78, 1, 2, 3, 4, 5, 6, 7, 8, 2]
+      output:
+        data:
+          frame: boot
+          firmware_version: '5.1'
+          hardware_version: '1.1'
+          tx_power: 14
+          boot_nonce: '0102030405060708'
+          sensor_protocol_version: 2
+    - description: Unexpected FPort warning
+      input:
+        fPort: 42
+        bytes: [1, 2, 3]
+      output:
+        data: {}
+        warnings:
+          - Unexpected FPort 42. WS2001 weather data arrives on FPort 99; use FPort 99 when testing or simulating an uplink.

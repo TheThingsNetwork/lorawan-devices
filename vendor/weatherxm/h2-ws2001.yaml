@@ -1,0 +1,95 @@
+name: H2 LoRaWAN Weather Station (WS2001)
+description: All-in-one solar-powered 8-in-1 LoRaWAN weather station (temperature, humidity, barometric pressure, wind speed/gust/direction with variability statistics, rain, illuminance, UV) supporting Open Edition OTAA provisioning and FIWARE NGSI-LD integration.
+hardwareVersions:
+  - version: '1.0'
+    numeric: 1
+firmwareVersions:
+  - version: '4.10'
+    numeric: 410
+    hardwareVersions:
+      - '1.0'
+    features:
+      - transmission interval
+    profiles:
+      EU863-870:
+        id: ws2001-profile-eu868
+        codec: ws2001-codec
+      US902-928:
+        id: ws2001-profile-us915
+        codec: ws2001-codec
+      AU915-928:
+        id: ws2001-profile-au915
+        codec: ws2001-codec
+      AS923:
+        id: ws2001-profile-as923
+        codec: ws2001-codec
+  - version: '5.1'
+    numeric: 510
+    hardwareVersions:
+      - '1.0'
+    features:
+      - transmission interval
+    profiles:
+      EU863-870:
+        id: ws2001-profile-eu868
+        codec: ws2001-codec
+      US902-928:
+        id: ws2001-profile-us915
+        codec: ws2001-codec
+      AU915-928:
+        id: ws2001-profile-au915
+        codec: ws2001-codec
+      AS923:
+        id: ws2001-profile-as923
+        codec: ws2001-codec
+deviceType: cots
+sensors:
+  - temperature
+  - humidity
+  - barometer
+  - pressure
+  - wind speed
+  - wind direction
+  - precipitation
+  - rainfall
+  - light
+  - uv
+  - battery
+additionalRadios:
+  - ble
+dimensions:
+  width: 170
+  length: 440
+  height: 270
+weight: 2000
+battery:
+  replaceable: true
+  type: AA
+operatingConditions:
+  temperature:
+    min: -40
+    max: 80
+  relativeHumidity:
+    min: 0.01
+    max: 0.99
+ipCode: IP66
+keyProvisioning:
+  - custom
+keyProgramming:
+  - bluetooth
+keySecurity: secure element
+firmwareProgramming:
+  - fuota other
+productURL: https://weatherxm.com/stations/h2-lorawan/
+dataSheetURL: https://docs.weatherxm.com/wxm-devices/helium/introduction
+onboardingGuideURL: https://weatherxm.com/stations/h2-lorawan/setup
+resellerURLs:
+  - name: WeatherXM Store
+    region:
+      - European Union
+      - United States
+      - United Kingdom
+      - Other
+    url: https://weatherxm.com/stations/h2-lorawan/
+photos:
+  main: h2-ws2001.png
